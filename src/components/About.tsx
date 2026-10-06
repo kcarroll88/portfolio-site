@@ -156,7 +156,7 @@ export default function About() {
                   className="text-xs"
                   style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream)' }}
                 >
-                  react-agent-intelligence
+                  WispOS
                 </span>
               </span>
             </div>

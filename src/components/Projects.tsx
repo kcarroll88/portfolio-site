@@ -9,6 +9,8 @@ interface Project {
   description: string;
   stack: string[];
   link?: string;
+  linkLabel?: string;
+  docs?: { label: string; href: string };
   password?: string;
   status: 'live' | 'in-progress' | 'complete' | 'paused';
   featured?: boolean;
@@ -16,14 +18,25 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    name: 'WispOS',
+    tagline: 'Active AI for your computer',
+    description:
+      "An OS for your computer built around one agent, Wisper. You ask once; she hands the work to the agent that owns it, keeps it moving while you're away, and comes back to you when it's done or needs your call — over whatever app you're in, or on your phone. WispOS is built around making apps with Wisper: describe the tool, game or agent you want and she builds it, packs it as a .wapp and installs it, and the WispOS App Store is where you share it with everyone else. Mac and Windows, with the AI you already use.",
+    stack: ['Tauri 2', 'Rust', 'JavaScript', 'Swift', 'Kotlin', 'Claude Code', 'Astro', 'Cloudflare Pages'],
+    link: 'https://wisp-os.com',
+    linkLabel: 'wisp-os.com',
+    docs: { label: 'Build an app', href: 'https://wisp-os.com/docs/app-store/building-apps/' },
+    status: 'in-progress',
+    featured: true,
+  },
+  {
     name: 'hyprmac',
     tagline: 'Tiling Window Manager for macOS',
     description:
-      "A native tiling window manager for macOS in the shape of Hyprland — dwindle layout, gaps, a hyprland.conf-style config file, vim keybindings and five workspaces, plus a canvas that paints the desktop beneath your windows. Written in Swift straight against the macOS Accessibility API with no dependencies and no bundled runtime, so the whole window manager ships as a signed, notarized 1 MB app. System Integrity Protection stays on and it asks for one permission instead of five. Shipping now as the first release of Wisp OS.",
-    stack: ['Swift 6', 'AppKit', 'macOS Accessibility API', 'Core Graphics', 'Swift Package Manager', 'Astro', 'Cloudflare Pages'],
-    link: 'https://wisp-os.com',
+      "A native tiling window manager for macOS in the shape of Hyprland — dwindle layout, gaps, a hyprland.conf-style config file, vim keybindings and five workspaces, plus a canvas that paints the desktop beneath your windows. Written in Swift straight against the macOS Accessibility API with no dependencies and no bundled runtime, so the whole window manager ships as a signed, notarized 1 MB app. System Integrity Protection stays on and it asks for one permission instead of five. The first release from WispOS.",
+    stack: ['Swift 6', 'AppKit', 'macOS Accessibility API', 'Core Graphics', 'Swift Package Manager'],
+    link: 'https://wisp-os.com/download',
     status: 'live',
-    featured: true,
   },
   {
     name: 'Apex CRM Sales Intelligence',
@@ -151,9 +164,24 @@ function FeaturedProject({ project }: { project: Project }) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary flex items-center gap-2"
+              className="btn-primary w-full flex items-center justify-center gap-2"
             >
-              Visit
+              {project.linkLabel ?? 'Visit'}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-3.5 h-3.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </a>
+          )}
+
+          {/* Docs */}
+          {project.docs && (
+            <a
+              href={project.docs.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost w-full flex items-center justify-center gap-2"
+            >
+              {project.docs.label}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-3.5 h-3.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
               </svg>

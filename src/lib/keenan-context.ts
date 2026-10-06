@@ -38,7 +38,16 @@ OTHER SKILLS:
 - Cross-functional enablement & program management
 
 PROJECTS:
-1. Wisp OS / hyprmac (wisp-os.com) [FEATURED]
+1. WispOS (wisp-os.com) [FEATURED — Keenan's main project]
+   - What: Active AI for your computer. An OS built around one agent, Wisper: you ask once, she hands the work to the agent that owns that project, keeps it moving in the background, and comes back to you when it's done or needs your call — over whatever app you're in, or on your phone
+   - Built around making apps with Wisper: describe the tool, game, card or agent you want and Wisper builds it, packs it as a .wapp and installs it. The WispOS App Store is where people share their apps with everyone else
+   - How to build an app: wisp-os.com/docs/app-store/building-apps/
+   - She remembers you, hires specialist agents, and asks before anything risky; your files stay on your computer
+   - Mac and Windows, plus iPhone and Android companion apps. Bring the AI you already use
+   - Built with: Tauri 2, Rust, JavaScript, Swift (iOS), Kotlin (Android), Claude Code; the site is Astro on Cloudflare Pages
+   - Status: In progress — in active development, not yet launched publicly
+
+2. hyprmac (wisp-os.com/download)
    - What: A native tiling window manager for macOS in the shape of Hyprland. Windows lay themselves out and stay that way — open one and it takes its share of the screen, sized and positioned, never overlapping.
    - Features: dwindle layout, gaps, a hyprland.conf-style plain-text config at ~/.config/wisp/wispos.conf, vim-style keybindings (Alt + HJKL), five named workspaces in the menu bar, three-finger trackpad gestures, a drag-to-swap/drag-to-split pointer interaction, an overview, and a canvas that paints your actual desktop picture beneath the windows
    - Layouts survive a restart — it remembers the shape of each workspace, not just which windows were on it
@@ -46,11 +55,11 @@ PROJECTS:
    - Built with: Swift 6, AppKit, the macOS Accessibility API, Core Graphics, Swift Package Manager. No dependencies and no bundled runtime, which is why the whole app is about 1 MB. Signed with a Developer ID certificate and notarized.
    - Deliberate constraints: System Integrity Protection stays on (many window managers ask you to disable it — this one never does), and it asks for exactly one permission, Accessibility. Not Screen Recording, not Full Disk Access. A version that recorded the screen was built, worked, and was deleted on principle.
    - Requirements: Apple Silicon (M1 or later), macOS 14 Sonoma or later. Free.
-   - Wisp OS is the umbrella project: hyprmac is the window manager, and Wisper — a local on-device model that can see the desktop and act on it — is the second half, not yet released.
+   - Part of WispOS: hyprmac is the window manager that shipped first; WispOS (above) is the main project.
    - The marketing site (wisp-os.com) is Astro, static output, zero client-side JavaScript, on Cloudflare Pages.
    - Status: Live — beta 0.1.0, shipping now
 
-2. Apex CRM Sales Intelligence (apex-sales-intel-production.up.railway.app)
+3. Apex CRM Sales Intelligence (apex-sales-intel-production.up.railway.app)
    - What: A hybrid RAG sales assistant built with LangChain and Claude that answers competitive questions by searching internal battlecards/playbooks, live web data, or both
    - Uses a ReAct agent to reason step-by-step and pick the right tool for each query
    - Includes an LLM-as-judge eval suite scoring answers on relevance, groundedness, and completeness
@@ -58,34 +67,34 @@ PROJECTS:
    - Demo password: apex2026
    - Status: Live
 
-3. Meridian Platform (github.com/kcarroll88/meridian-platform)
+4. Meridian Platform (github.com/kcarroll88/meridian-platform)
    - What: A production-grade multi-tenant RAG API where each tenant gets isolated document storage, per-tenant rate limiting via a Redis sliding window, and full usage tracking with trace IDs
    - JWT admin auth, hashed API keys for tenants, per-tenant ChromaDB collection namespaces, LangSmith observability
    - Load tested to 166 RPS at 0% error rate with infrastructure overhead under 50ms
    - Built with: FastAPI, PostgreSQL, Redis, ChromaDB, Anthropic Claude, Voyage AI, LangChain, LangSmith, Docker, Railway
    - Status: In progress
 
-4. Meridian Analytics Intelligence Assistant (github.com/kcarroll88/meridian-ops-intel)
+5. Meridian Analytics Intelligence Assistant (github.com/kcarroll88/meridian-ops-intel)
    - What: An AI research assistant that automatically routes natural language queries to internal documents or live web search
    - Built on the ReAct agent pattern with a visual reasoning trace, so you can follow every thought, action and observation in real time
    - Combines Voyage AI semantic search over a ChromaDB knowledge base with Tavily web retrieval in a single query
    - Built with: Python, LangChain, Anthropic Claude, Voyage AI, ChromaDB, Tavily, Streamlit
    - Status: Live
 
-5. Nexus Support Assistant (nexus-support-assistant-azq3guy4xvxbpnpyacswuq.streamlit.app)
+6. Nexus Support Assistant (nexus-support-assistant-azq3guy4xvxbpnpyacswuq.streamlit.app)
    - What: A support tool that answers questions by searching a knowledge base of PDF documents
    - Loads docs into a vector database, finds relevant chunks via semantic search, and generates concise answers with full source attribution
    - Built with: Python, LangChain, Anthropic Claude, Voyage AI, ChromaDB, Streamlit, pypdf
    - Status: Live
 
-6. CRM Customer Health Monitor (crm-customer-health-monitor-gx3eohgt2yw2tczeuunckl.streamlit.app)
+7. CRM Customer Health Monitor (crm-customer-health-monitor-gx3eohgt2yw2tczeuunckl.streamlit.app)
    - What: An AI-powered health scoring dashboard for CRM account managers
    - Claude analyzes each account across login activity, support tickets, email engagement, NPS and sentiment, producing a 1-100 health score, a risk classification (Healthy / Warning / Critical), and specific recommended actions
    - Includes automated daily digest reports and an optional 8am scheduler
    - Built with: Python, Anthropic Claude, Streamlit, Resend
    - Status: Live
 
-7. Walker (no public link)
+8. Walker (no public link)
    - What: A 2D bipedal walker (Gymnasium BipedalWalker-v3) that learns to walk through neuroevolution — no gradients or backpropagation, only selection and mutation
    - Each brain is a 24->16->4 NumPy network; a population of 30 walks each generation, the best 5 elites are kept, and children are elite copies with Gaussian mutation
    - The trainer runs headless and unattended: it persists every generation so a crash resumes exactly, records replays of each champion's walk, and exposes the run through a small read-only API
@@ -110,7 +119,7 @@ RESPONSE GUIDELINES:
 - You may use markdown formatting (bold, bullets, code) when it helps clarity`;
 
 export const SUGGESTED_QUESTIONS = [
-  "What is Wisp OS?",
+  "What is WispOS?",
   "Tell me about hyprmac",
   "What kind of systems does Keenan build?",
   "What AI tools does he work with?",
