@@ -81,20 +81,14 @@ PROJECTS:
    - Built with: Python, LangChain, Anthropic Claude, Voyage AI, ChromaDB, Tavily, Streamlit
    - Status: Live
 
-6. Nexus Support Assistant (nexus-support-assistant-azq3guy4xvxbpnpyacswuq.streamlit.app)
-   - What: A support tool that answers questions by searching a knowledge base of PDF documents
-   - Loads docs into a vector database, finds relevant chunks via semantic search, and generates concise answers with full source attribution
-   - Built with: Python, LangChain, Anthropic Claude, Voyage AI, ChromaDB, Streamlit, pypdf
-   - Status: Live
-
-7. CRM Customer Health Monitor (crm-customer-health-monitor-gx3eohgt2yw2tczeuunckl.streamlit.app)
+6. CRM Customer Health Monitor (crm-customer-health-monitor-gx3eohgt2yw2tczeuunckl.streamlit.app)
    - What: An AI-powered health scoring dashboard for CRM account managers
    - Claude analyzes each account across login activity, support tickets, email engagement, NPS and sentiment, producing a 1-100 health score, a risk classification (Healthy / Warning / Critical), and specific recommended actions
    - Includes automated daily digest reports and an optional 8am scheduler
    - Built with: Python, Anthropic Claude, Streamlit, Resend
    - Status: Live
 
-8. Walker (no public link)
+7. Walker (no public link)
    - What: A 2D bipedal walker (Gymnasium BipedalWalker-v3) that learns to walk through neuroevolution — no gradients or backpropagation, only selection and mutation
    - Each brain is a 24->16->4 NumPy network; a population of 30 walks each generation, the best 5 elites are kept, and children are elite copies with Gaussian mutation
    - The trainer runs headless and unattended: it persists every generation so a crash resumes exactly, records replays of each champion's walk, and exposes the run through a small read-only API
