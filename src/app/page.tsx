@@ -1,6 +1,5 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
 import Hire from '@/components/Hire';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
@@ -73,7 +72,6 @@ export default function Home() {
       <div id="scroll-root">
         <main className="relative">
           <Hero />
-          <Marquee />
           <Hire />
           <Services />
           <Process />

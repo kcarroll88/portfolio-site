@@ -54,8 +54,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const THEME_INIT = `try{if(localStorage.getItem('kc-look')==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
-
 export default function RootLayout({
   children,
 }: {
@@ -65,13 +63,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
-      <head>
-        {/* Apply a saved light-mode choice before paint (dark glass is the default). */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
-      </head>
       <body>
         <Effects />
         <Backdrop />

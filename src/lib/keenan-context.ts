@@ -112,15 +112,6 @@ PROJECTS:
    - Built with: Python, Anthropic Claude, Streamlit, Resend
    - Status: Complete (code on GitHub; the hosted demo is no longer running)
 
-8. Walker (no public link)
-   - What: A 2D bipedal walker (Gymnasium BipedalWalker-v3) that learns to walk through neuroevolution — no gradients or backpropagation, only selection and mutation
-   - Each brain is a 24->16->4 NumPy network; a population of 30 walks each generation, the best 5 elites are kept, and children are elite copies with Gaussian mutation
-   - The trainer runs headless and unattended: it persists every generation so a crash resumes exactly, records replays of each champion's walk, and exposes the run through a small read-only API
-   - Covered by a 94-test suite
-   - Why: built as a hands-on way to learn ML engineering (fitness noise, reproducibility, resumable long-running jobs)
-   - Built with: Python, NumPy, Gymnasium, Box2D, FastAPI, SQLite, pytest, Docker
-   - Status: Paused for now (not deployed; there is no live demo)
-
 EXPERIENCE:
 - AI Engineer & Consultant / Independent AI Builder (2023 — Present): Designing and shipping AI-powered systems for real-world business operations; now offering AI consulting to small businesses
 - Enablement Manager, Technology Sector (2022 — Present): Managing internal and external enablement programs, cross-functional program management, technology adoption

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-// Dark glass is the default look; this switches to the frosted light palette and remembers the choice.
+// Every visit opens in light mode (owner's call). This switches to dark for the current page only; nothing is saved.
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');
@@ -14,9 +14,6 @@ export default function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.dataset.theme = next ? 'dark' : 'light';
-    try {
-      localStorage.setItem('kc-look', next ? 'dark' : 'light');
-    } catch {}
   };
 
   return (

@@ -85,14 +85,6 @@ const PROJECTS: Project[] = [
     link: 'https://github.com/kcarroll88/crm-customer-health-monitor',
     status: 'complete',
   },
-  {
-    name: 'Walker',
-    tagline: 'A 2D Walker That Learns to Walk Through Neuroevolution',
-    description:
-      "A bipedal walker in Gymnasium's BipedalWalker-v3 that teaches itself to walk with no backpropagation, only selection and mutation. Each brain is a 24→16→4 NumPy network; a population of 30 walks, the best 5 elites survive, and the next generation is their copies with Gaussian mutation. Around it sits a headless trainer built to run unattended: it persists every generation so a crash resumes exactly where it stopped, records replays of each champion's walk, and serves the run through a small read-only API. Covered by a 94-test suite. Built as a hands-on way to learn ML engineering; paused for now.",
-    stack: ['Python', 'NumPy', 'Gymnasium', 'Box2D', 'FastAPI', 'SQLite', 'pytest', 'Docker'],
-    status: 'paused',
-  },
 ];
 
 const STATUS_STYLES = {
