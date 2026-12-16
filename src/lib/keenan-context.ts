@@ -47,7 +47,7 @@ PROJECTS:
    - Built with: Tauri 2, Rust, JavaScript, Swift (iOS), Kotlin (Android), Claude Code; the site is Astro on Cloudflare Pages
    - Status: In progress — in active development, not yet launched publicly
 
-2. hyprmac (wisp-os.com/download)
+2. hyprmac (wisp-os.com/hyprmac/)
    - What: A native tiling window manager for macOS in the shape of Hyprland. Windows lay themselves out and stay that way — open one and it takes its share of the screen, sized and positioned, never overlapping.
    - Features: dwindle layout, gaps, a hyprland.conf-style plain-text config at ~/.config/wisp/wispos.conf, vim-style keybindings (Alt + HJKL), five named workspaces in the menu bar, three-finger trackpad gestures, a drag-to-swap/drag-to-split pointer interaction, an overview, and a canvas that paints your actual desktop picture beneath the windows
    - Layouts survive a restart — it remembers the shape of each workspace, not just which windows were on it
@@ -59,13 +59,12 @@ PROJECTS:
    - The marketing site (wisp-os.com) is Astro, static output, zero client-side JavaScript, on Cloudflare Pages.
    - Status: Live — beta 0.1.0, shipping now
 
-3. Apex CRM Sales Intelligence (apex-sales-intel-production.up.railway.app)
+3. Apex CRM Sales Intelligence (github.com/kcarroll88/sales-intel)
    - What: A hybrid RAG sales assistant built with LangChain and Claude that answers competitive questions by searching internal battlecards/playbooks, live web data, or both
    - Uses a ReAct agent to reason step-by-step and pick the right tool for each query
    - Includes an LLM-as-judge eval suite scoring answers on relevance, groundedness, and completeness
    - Built with: Python, LangChain, Anthropic Claude, Voyage AI (embeddings), ChromaDB, Tavily, Streamlit, Docker, Railway
-   - Demo password: apex2026
-   - Status: Live
+   - Status: Complete (code on GitHub; the hosted demo is no longer running)
 
 4. Meridian Platform (github.com/kcarroll88/meridian-platform)
    - What: A production-grade multi-tenant RAG API where each tenant gets isolated document storage, per-tenant rate limiting via a Redis sliding window, and full usage tracking with trace IDs
@@ -81,12 +80,12 @@ PROJECTS:
    - Built with: Python, LangChain, Anthropic Claude, Voyage AI, ChromaDB, Tavily, Streamlit
    - Status: Live
 
-6. CRM Customer Health Monitor (crm-customer-health-monitor-gx3eohgt2yw2tczeuunckl.streamlit.app)
+6. CRM Customer Health Monitor (github.com/kcarroll88/crm-customer-health-monitor)
    - What: An AI-powered health scoring dashboard for CRM account managers
    - Claude analyzes each account across login activity, support tickets, email engagement, NPS and sentiment, producing a 1-100 health score, a risk classification (Healthy / Warning / Critical), and specific recommended actions
    - Includes automated daily digest reports and an optional 8am scheduler
    - Built with: Python, Anthropic Claude, Streamlit, Resend
-   - Status: Live
+   - Status: Complete (code on GitHub; the hosted demo is no longer running)
 
 7. Walker (no public link)
    - What: A 2D bipedal walker (Gymnasium BipedalWalker-v3) that learns to walk through neuroevolution — no gradients or backpropagation, only selection and mutation
