@@ -17,7 +17,10 @@ Personal portfolio site built with Next.js, featuring an embedded AI chat powere
 
 - Animated particle canvas background
 - Streaming AI chat with markdown rendering and in-memory rate limiting
-- Sections: Hero, About, Projects, Experience, Skills, Contact
+- Sections: Hero, Services, How it works, Work (projects), Articles, About, Experience, Skills, FAQ, Contact
+- Articles at `/articles/` — Markdown in `src/lib/articles.ts` (add an object to publish one; the index, home preview and sitemap follow)
+- SEO: per-page metadata and canonicals, JSON-LD (ProfessionalService, Person, FAQPage, BlogPosting), `sitemap.xml`, `robots.txt`, generated Open Graph image
+- Site-wide facts (email, booking link, nav) in `src/lib/site.ts`; set `BOOK_HREF` to a Calendly/Cal.com link to switch every "Book" button
 - Custom cursor and glass-morphism UI
 
 ## Getting Started
