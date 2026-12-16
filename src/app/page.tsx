@@ -1,11 +1,63 @@
 import ParticleCanvas from '@/components/ParticleCanvas';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
+import Services from '@/components/Services';
+import Process from '@/components/Process';
 import Projects from '@/components/Projects';
+import ArticlesPreview from '@/components/ArticlesPreview';
+import About from '@/components/About';
 import Experience from '@/components/Experience';
 import Skills from '@/components/Skills';
+import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
+import Footer from '@/components/Footer';
+import { FAQ } from '@/lib/faq';
+import { EMAIL, GITHUB, LINKEDIN, SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#business`,
+      name: 'Keenan Carroll — AI Consulting',
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      email: EMAIL,
+      areaServed: ['Raleigh, NC', 'United States'],
+      address: { '@type': 'PostalAddress', addressLocality: 'Raleigh', addressRegion: 'NC', addressCountry: 'US' },
+      founder: { '@id': `${SITE_URL}/#person` },
+      knowsAbout: ['AI consulting', 'Workflow automation', 'AI agents', 'Retrieval-augmented generation', 'AI training for teams'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'AI consulting services',
+        itemListElement: [
+          'AI Opportunity Audit',
+          'Workflow Automation',
+          'Custom AI Agents & Assistants',
+          'Team Training & Enablement',
+        ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: 'Keenan Carroll',
+      jobTitle: 'AI Engineer & Consultant',
+      url: SITE_URL,
+      sameAs: [LINKEDIN, GITHUB],
+      address: { '@type': 'PostalAddress', addressLocality: 'Raleigh', addressRegion: 'NC', addressCountry: 'US' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
 
 export default function Home() {
   return (
@@ -18,13 +70,19 @@ export default function Home() {
         <main className="relative">
           <ParticleCanvas />
           <Hero />
-          <About />
+          <Services />
+          <Process />
           <Projects />
+          <ArticlesPreview />
+          <About />
           <Experience />
           <Skills />
+          <Faq />
           <Contact />
         </main>
+        <Footer />
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

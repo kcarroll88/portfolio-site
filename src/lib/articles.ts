@@ -1,0 +1,359 @@
+// Articles live here as Markdown. Add one by appending an object; the index,
+// the article page, the home-page preview and the sitemap all read this list.
+export interface Article {
+  slug: string;
+  title: string;
+  description: string;
+  date: string; // YYYY-MM-DD
+  readMinutes: number;
+  tag: 'For business owners' | 'How I work' | 'AI engineering';
+  body: string;
+}
+
+export const ARTICLES: Article[] = [
+  {
+    slug: 'where-ai-pays-off-in-a-small-business',
+    title: 'Where AI actually pays off in a small business',
+    description:
+      'Skip the hype. These are the five places AI saves a small team real hours every week, and how to tell which one to start with.',
+    date: '2026-12-16',
+    readMinutes: 6,
+    tag: 'For business owners',
+    body: `
+Most small business owners I talk to have the same two feelings about AI: a sense that they're falling behind, and no idea where to actually start. The good news is that you don't need an "AI strategy." You need to find the one or two jobs in your week that are repetitive, text-heavy and annoying, and hand those over first.
+
+Here are the five places I see AI pay off fastest in small teams.
+
+## 1. The inbox and the first reply
+
+Every business answers the same questions over and over: hours, pricing, availability, "did you get my order," "can you send the form again." An AI assistant that knows your business can draft the reply for a person to check and send, or answer the simple ones outright.
+
+**What it saves:** usually the first hour of everyone's morning.
+**What it needs:** your FAQ, your pricing, your tone, and a rule for when to hand off to a person.
+
+## 2. Intake: turning messy input into clean records
+
+Leads arrive by email, web form, text and phone. Paperwork arrives as PDFs and photos. Someone types it all into the CRM, the spreadsheet or the job system. AI is very good at reading unstructured input and filling in structured fields: name, address, job type, budget, dates.
+
+**What it saves:** retyping, and the mistakes that come with it.
+**What it needs:** a clear list of the fields you care about and where they go.
+
+## 3. Quotes, proposals and follow-ups
+
+If your quotes follow a pattern (and most do), AI can draft them from a short call note. It can also remember to follow up, which is where most small businesses quietly lose money. A lead that hears back in an hour is worth far more than one that hears back in three days.
+
+## 4. Reports nobody has time to write
+
+Weekly numbers, job summaries, a recap for a client, a note to the team. AI can pull from the systems you already use and write the summary, so the report you never get around to just shows up.
+
+## 5. Your own knowledge, on tap
+
+Every business has a person who "just knows" how things are done. When that knowledge lives in their head, everyone waits on them. Put your procedures, past jobs and documents behind an assistant your team can ask, and new hires get up to speed in days instead of months. (This is a technique called retrieval, and I wrote a plain-English explainer on it: [How AI can answer from your own documents](/articles/ai-that-answers-from-your-documents/).)
+
+## How to pick where to start
+
+Write down every recurring task your team does in a week, and next to each one put:
+
+1. **How many hours it takes**, across everyone.
+2. **How much judgment it needs.** Is it mostly reading and writing, or does it need a gut call?
+3. **What a mistake costs.** A typo in an internal note costs nothing. A wrong number on an invoice costs a customer.
+
+Start with the task that takes the most hours, needs the least judgment, and has the cheapest mistakes. That's your first project. Get one win, measure it, then pick the next.
+
+## What I'd avoid
+
+- **Buying a tool before you know the job.** The tool should follow the task, not the other way around.
+- **Automating a broken process.** If the process is a mess by hand, AI will make the mess faster.
+- **Going all in at once.** One workflow, working well, beats ten half-finished ones.
+
+If you want help finding your first win, that's exactly what my [AI Opportunity Audit](/#services) is for. We look at how your week actually runs and come out with a short, ranked list of what to automate and what it's worth.
+`,
+  },
+  {
+    slug: 'how-i-run-my-company-with-ai-agents',
+    title: 'How I run my own company with a team of AI agents',
+    description:
+      "I don't just recommend AI to clients. My own business runs on a set of AI agents that build, write, plan and report back. Here's how it's set up and what I've learned.",
+    date: '2026-12-16',
+    readMinutes: 7,
+    tag: 'How I work',
+    body: `
+The fastest way to learn what AI can really do for a business is to run one on it. So I do.
+
+My company runs on a small team of AI agents. One agent is the front door: I tell it what I want in plain language, the same way I'd message a colleague. It works out which part of the business the request belongs to and hands it to the agent that owns that area.
+
+## The shape of it
+
+There are departments, the same as a real company:
+
+- **Dev** owns the software projects. Every project has its own agent that knows that codebase, how to build it and what broke last time.
+- **Marketing** owns positioning, launch plans and copy. It drafts; nothing goes out without me.
+- **Finance** and **Real Estate** look after the money side and the properties.
+
+Each agent keeps notes on what it learned, so the next run starts ahead instead of from zero. That single habit, writing down what you learned where the next person will find it, matters more than which model you use.
+
+## The rules that make it work
+
+Agents are powerful, and powerful things need guardrails. The ones I rely on:
+
+1. **One request, one owner.** Every task has exactly one agent responsible for it. No committees.
+2. **Ask before anything irreversible.** Agents draft emails; they don't send them. They build and test; they don't publish without a yes.
+3. **Prove it, don't claim it.** An agent doesn't get to say "done" until it has checked the result the way I would actually use it.
+4. **Decisions get written down.** When I decide something, it goes in a settled-decisions list that every agent reads, so I never have to say it twice.
+
+## What it gets done
+
+On a normal day the agents ship fixes to the apps I'm building, draft marketing, keep project notes current, and hand me a short list of things that need my call. I spend my time on decisions and direction instead of typing.
+
+## What this means for your business
+
+You don't need a dozen agents. Most small businesses need one or two, pointed at the right job. But the same principles carry over:
+
+- Give each AI job a clear owner and a clear finish line.
+- Keep a person in the loop for anything that touches money or customers.
+- Make the AI write down what it learns, so it gets better every week.
+
+This is the same playbook I bring to clients. I've already made the mistakes on my own business, so you don't have to make them on yours. If you'd like to see what a setup like this would look like for your team, [let's talk](/#contact).
+`,
+  },
+  {
+    slug: 'what-an-ai-audit-looks-like',
+    title: 'What an AI audit looks like (and what you get at the end)',
+    description:
+      'An AI audit should end with a short, ranked list of things worth doing and what each one is worth. Here is exactly how I run one.',
+    date: '2026-12-16',
+    readMinutes: 5,
+    tag: 'For business owners',
+    body: `
+"AI audit" can mean anything from a sales pitch to a 60-page slide deck nobody reads. Here's what it means when I do it, and what you walk away with.
+
+## Step 1: A conversation about your week
+
+We start with a call about how the business actually runs. Not the org chart, the week. Who does what, what tools you use, where things pile up, and what you'd hand off tomorrow if you could.
+
+## Step 2: Following the work
+
+Then I look at the real thing: the inbox, the forms, the spreadsheets, the job system, the handoffs between people. Most of the opportunity hides in the gaps between tools, where someone copies something from one place and pastes it into another.
+
+## Step 3: Scoring every opportunity
+
+Every candidate task gets scored on the same few questions:
+
+- **Hours per week** it takes today.
+- **Judgment required.** Can the rules be written down?
+- **Cost of a mistake.** And can a person check the output cheaply?
+- **Data readiness.** Does the information it needs already exist somewhere the AI can reach?
+
+## Step 4: The plan
+
+You get a short written plan, not a deck:
+
+1. **Your top three opportunities**, ranked, with the hours each one should save.
+2. **How each would work**: which tools, what the AI does, where a person checks it.
+3. **What to leave alone.** Some things aren't worth automating yet, and you should know which.
+4. **A rough build estimate** for each, so you can decide what's worth doing.
+
+The plan is yours whether or not you hire me to build it.
+
+## Step 5 (optional): Build the first one
+
+If you want, we pick the top item and I build it, test it on your real work, train your team on it, and hand it over with documentation. Then we measure whether it actually saved the time it was supposed to.
+
+## Who it's for
+
+The audit works best for teams of roughly 2 to 50 people who are busy, profitable enough to have more work than hands, and tired of the same manual tasks. You don't need to know anything about AI. That's my job.
+
+[Book a free intro call](/#contact) and we'll see if an audit makes sense for you.
+`,
+  },
+  {
+    slug: 'ai-that-answers-from-your-documents',
+    title: 'How AI can answer from your own documents (RAG, in plain English)',
+    description:
+      "ChatGPT doesn't know your prices, policies or past jobs. Retrieval fixes that. Here's how it works, and what I've learned building it.",
+    date: '2026-12-16',
+    readMinutes: 6,
+    tag: 'AI engineering',
+    body: `
+Ask a general AI chatbot about your return policy and it will make one up, confidently. It has never seen your policy. The fix is a technique called **retrieval-augmented generation**, or RAG, and it's behind most useful business AI today.
+
+## The idea in one paragraph
+
+Before the AI answers, a search step finds the most relevant pieces of *your* documents (handbooks, price sheets, past proposals, product specs) and hands them to the AI along with the question. The AI answers from that material, and can point to where it found the answer. It's the difference between asking a stranger and asking a new hire who has your binder open in front of them.
+
+## How it works under the hood
+
+1. **Split** your documents into small passages.
+2. **Embed** each passage: turn it into a list of numbers that captures its meaning, so "refund" and "money back" land near each other.
+3. **Store** those in a vector database.
+4. **At question time**, embed the question, pull the closest passages, and give them to the model with instructions to answer only from them.
+
+## What I've learned building these
+
+I've built several RAG systems, including a sales assistant that answers competitive questions from internal battlecards and live web data, and a multi-tenant RAG platform where each customer's documents stay fully separate. A few lessons:
+
+- **Garbage in, garbage out.** Most bad answers come from messy, outdated or contradictory documents, not from the AI. Cleaning the source is half the project.
+- **The AI should be allowed to say "I don't know."** A system that admits a gap is far more useful than one that guesses.
+- **Show your sources.** When every answer links back to the document it came from, people trust it and can check it in seconds.
+- **Test it like a product.** I score answers automatically on relevance, groundedness and completeness, so I know when a change makes things better or worse.
+- **Keep customers' data apart.** If more than one team or client uses the same system, their documents must never mix. That's an architecture decision, not a setting.
+
+## Where small businesses use it
+
+- A staff assistant that answers "how do we do X" from your procedures.
+- A customer-facing assistant that knows your products and policies.
+- A sales helper that pulls the right case study or spec sheet into a proposal.
+
+## When it's not the right tool
+
+If the answer lives in a database (order status, stock levels, appointments), you don't want document search; you want the AI to look it up directly through an integration. Knowing which is which is a big part of designing these systems well.
+
+Curious whether your documents could power an assistant like this? [Get in touch](/#contact) and I'll take a look.
+`,
+  },
+  {
+    slug: 'automation-vs-ai-agents',
+    title: 'Automation or AI agent? How to choose for your business',
+    description:
+      "Not every problem needs an AI agent. Sometimes a simple automation is cheaper, faster and more reliable. Here's how I decide.",
+    date: '2026-12-16',
+    readMinutes: 5,
+    tag: 'AI engineering',
+    body: `
+"Agent" is the buzzword of the moment, and plenty of businesses are being sold one when a simple automation would do the job better. Here's the plain distinction, and how I choose.
+
+## Automation: same input, same steps, every time
+
+A classic automation follows fixed rules. *When a form is submitted, add a row to the sheet, send the welcome email, create the task.* Tools like Make, Zapier or a few webhooks handle this beautifully.
+
+**Choose it when** the steps never change, the input is already structured, and you want it to be boringly reliable.
+
+## AI step: one judgment call inside a fixed flow
+
+Often the right answer is an automation with a single AI step in the middle. *When an email arrives, have AI read it and decide whether it's a quote request, a complaint or spam, then route it.* The flow stays predictable; the AI handles the one part that needs reading comprehension.
+
+**Choose it when** there's a step a person does only because the input is messy: reading, sorting, summarizing, extracting.
+
+## Agent: the AI decides the steps
+
+An agent gets a goal and a set of tools, and works out the steps itself. *Research this lead, check our CRM for history, draft a tailored proposal, and flag anything unusual.* It can loop, try again, and pick different tools for different questions.
+
+**Choose it when** the path genuinely varies from case to case and the work is valuable enough to justify more testing and oversight.
+
+## My rule of thumb
+
+Start with the simplest thing that works. Most wins I see are automation plus one AI step. Agents are powerful, and I build them, but they need clear limits:
+
+- A short list of tools they're allowed to use.
+- A person approving anything that spends money or talks to a customer.
+- A log of what they did and why, so you can check their work.
+
+## A quick test
+
+Ask: *"Could I write the steps on an index card?"*
+
+- **Yes, and they never change:** automation.
+- **Yes, except one step needs reading or judgment:** automation plus AI.
+- **No, it depends every time:** an agent might be worth it.
+
+If you're not sure which one your problem is, that's a 30-minute conversation. [Book one here](/#contact).
+`,
+  },
+  {
+    slug: 'why-im-building-wispos-desktop',
+    title: "Why I'm building WispOS Desktop",
+    description:
+      'WispOS Desktop is a glass desktop where Wisper, using the AI you bring, does the work in front of you. Here is why I am building it, and what it teaches me about AI for everyone else.',
+    date: '2026-12-16',
+    readMinutes: 4,
+    tag: 'How I work',
+    body: `
+Most AI today lives in a chat box. You ask, it answers, and then you do the actual work: copy the text, open the app, paste it in, fix the formatting. I think that's backwards.
+
+## The idea
+
+[WispOS Desktop](https://wisp-os.com/) is a desktop for your Mac or Windows PC with an AI, Wisper, built into it. You ask for something, and you watch her do it in front of you: the email gets written in Mail, the page unfolds on screen, the app or game gets built while you watch. She uses the AI you already have, and the work happens where you can see it and step in.
+
+Desktop grew out of the [original WispOS](https://wisp-os.com/original/), which put an agent on top of your existing computer. Desktop goes further and makes the whole workspace hers to work in, with you watching.
+
+## Why "in front of you" matters
+
+When AI works out of sight, you have to trust it blindly or check everything afterward. When you can watch it work, you catch mistakes as they happen, you learn what it's good at, and you stay in charge. That principle, **AI that shows its work**, is the same one I build into every system for clients.
+
+## What building it teaches me
+
+Building an operating environment around AI means solving the hard problems for real: memory, permissions, knowing when to ask before acting, and making the AI's work visible and checkable. Those are exactly the problems a business runs into when it puts AI into its daily operations.
+
+So when I help a client, I'm not working from a slide deck. I'm bringing patterns I use every day, on a product I'm shipping.
+
+## Follow along
+
+Desktop is coming soon to Mac and Windows. You can see it at [wisp-os.com](https://wisp-os.com/). And if you'd like the same thinking applied to your business, [let's talk](/#contact).
+`,
+  },
+  {
+    slug: 'a-30-day-ai-rollout-for-a-small-team',
+    title: 'A 30-day AI rollout plan for a small team',
+    description:
+      'A practical, week-by-week plan to go from "we should do something with AI" to one working system your team actually uses.',
+    date: '2026-12-16',
+    readMinutes: 5,
+    tag: 'For business owners',
+    body: `
+The businesses that get value from AI aren't the ones with the biggest budgets. They're the ones that pick one thing, ship it, and build from there. Here's a 30-day plan I'd give any team of 2 to 50 people.
+
+## Week 1: Find the job
+
+- List every recurring task the team does, with rough hours per week.
+- Circle the ones that are mostly reading, writing, sorting or copying.
+- Pick **one**. The best first project takes a lot of hours, needs little judgment, and is cheap to check.
+
+**End of week 1:** one task, one sentence describing what "done" looks like, and a number for how long it takes today.
+
+## Week 2: Build the smallest version
+
+- Gather what the AI needs: examples of good output, your rules, your tone.
+- Build the simplest version that could work, often an automation with one AI step.
+- Run it next to the person who does the job today. Don't replace anything yet.
+
+**End of week 2:** a working draft, tested on real examples, with a person checking every output.
+
+## Week 3: Tighten it
+
+- Collect every case where it got something wrong and fix the cause: clearer instructions, better examples, a missing piece of data.
+- Decide what the AI may do alone and what always needs a person's OK.
+- Write a one-page guide: what it does, how to use it, what to do when it's wrong.
+
+**End of week 3:** a system the team trusts on the routine cases.
+
+## Week 4: Hand it over and measure
+
+- Train the team. Fifteen minutes is usually enough if the tool fits the job.
+- Switch it on for real, with a person still checking the edge cases.
+- Measure hours saved against the number from week 1.
+
+**End of week 4:** one task off your plate, a real number for what it saved, and a team that has seen AI work for them instead of hearing about it.
+
+## Then do it again
+
+The second project is always faster. You have the habits, the data and the trust. Most teams I'd expect to have three or four of these running within a quarter.
+
+If you'd like a partner for the first 30 days, that's exactly how I work with clients. [Book a free intro call](/#contact) and we'll pick your first project together.
+`,
+  },
+];
+
+export const ARTICLE_TAGS = ['For business owners', 'How I work', 'AI engineering'] as const;
+
+export function getArticle(slug: string) {
+  return ARTICLES.find((a) => a.slug === slug);
+}
+
+export function formatDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}

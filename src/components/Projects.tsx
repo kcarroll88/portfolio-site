@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
+import SectionHeader from './SectionHeader';
 
 interface Project {
   name: string;
@@ -12,22 +13,30 @@ interface Project {
   linkLabel?: string;
   docs?: { label: string; href: string };
   password?: string;
-  status: 'live' | 'in-progress' | 'complete' | 'paused';
+  status: 'live' | 'in-progress' | 'complete' | 'paused' | 'coming-soon';
   featured?: boolean;
 }
 
 const PROJECTS: Project[] = [
   {
-    name: 'WispOS',
-    tagline: 'Active AI for your computer',
+    name: 'WispOS Desktop',
+    tagline: 'Your desktop, with Wisper in it',
     description:
-      "An OS for your computer built around one agent, Wisper. You ask once; she hands the work to the agent that owns it, keeps it moving while you're away, and comes back to you when it's done or needs your call — over whatever app you're in, or on your phone. WispOS is built around making apps with Wisper: describe the tool, game or agent you want and she builds it, packs it as a .wapp and installs it, and the WispOS App Store is where you share it with everyone else. Mac and Windows, with the AI you already use.",
+      "A glass desktop for your Mac or Windows PC with an AI built in. You ask Wisper for something and watch her do it in front of you, using the AI you already have: the email gets written in Mail, the page unfolds on screen, the app or game gets built while you watch, and you can step in at any point. Ships with its own apps (Mail, Calendar, Messages, Notes, Reminders, Photos, Weather, News and more) and runs the same on iPad and Android tablets. It's where I work out, every day, how AI should do real work where people can see and trust it.",
     stack: ['Tauri 2', 'Rust', 'JavaScript', 'Swift', 'Kotlin', 'Claude Code', 'Astro', 'Cloudflare Pages'],
-    link: 'https://wisp-os.com',
+    link: 'https://wisp-os.com/',
     linkLabel: 'wisp-os.com',
-    docs: { label: 'Build an app', href: 'https://wisp-os.com/docs/app-store/building-apps/' },
-    status: 'in-progress',
+    status: 'coming-soon',
     featured: true,
+  },
+  {
+    name: 'WispOS (original)',
+    tagline: 'Active AI on top of your computer',
+    description:
+      "The first WispOS, and where Desktop started: an agent, Wisper, that sits over whatever app you're in. You ask once; she hands the work to the agent that owns it, keeps it moving while you're away, and comes back when it's done or needs your call. Built around making apps with Wisper: describe a tool, game or agent and she builds it, packs it as a .wapp and installs it, with an App Store to share them. Mac and Windows, still available to download.",
+    stack: ['Tauri 2', 'Rust', 'JavaScript', 'Swift', 'Kotlin', 'Claude Code'],
+    link: 'https://wisp-os.com/original/',
+    status: 'live',
   },
   {
     name: 'hyprmac',
@@ -90,12 +99,13 @@ const STATUS_STYLES = {
   'in-progress': { dot: '#FFBD2E', label: 'In Progress' },
   complete: { dot: 'var(--gold)', label: 'Complete' },
   paused: { dot: '#8A8A8A', label: 'Paused' },
+  'coming-soon': { dot: 'var(--gold-light)', label: 'Coming Soon' },
 };
 
 function FeaturedProject({ project }: { project: Project }) {
   return (
     <div
-      className="glass rounded-xl p-8 lg:p-10 relative overflow-hidden group transition-all duration-500"
+      className="card rounded-2xl p-8 lg:p-12 relative overflow-hidden group transition-all duration-500"
       style={{ border: '1px solid rgba(201, 150, 58, 0.25)' }}
     >
       {/* Background accent */}
@@ -111,7 +121,7 @@ function FeaturedProject({ project }: { project: Project }) {
               className="text-xs tracking-widest uppercase"
               style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--gold)' }}
             >
-              Featured Project
+              Pinned · Featured Project
             </span>
           </div>
           <h3
@@ -223,7 +233,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ delay: index * 0.1 }}
-      className="glass rounded-xl p-6 flex flex-col gap-4 group transition-all duration-300 relative overflow-hidden"
+      className="card p-6 flex flex-col gap-4 group transition-all duration-300 relative overflow-hidden"
       style={{
         border: hovered ? '1px solid rgba(201, 150, 58, 0.3)' : '1px solid var(--glass-border-subtle)',
       }}
@@ -321,19 +331,13 @@ export default function Projects() {
   const rest = PROJECTS.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="relative py-28 lg:pl-20">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16">
-        <div className="flex items-center gap-4 mb-12">
-          <span className="section-number hidden sm:inline">02 / PROJECTS</span>
-          <div className="w-8 h-px hidden sm:block" style={{ background: 'var(--glass-border)' }} />
-          <h2
-            className="text-3xl lg:text-4xl font-bold"
-            style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
-          >
-            What I&apos;ve Built
-          </h2>
-          <div className="flex-1 h-px" style={{ background: 'var(--glass-border)' }} />
-        </div>
+    <section id="work" className="relative py-28 scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <SectionHeader
+          eyebrow="Work"
+          title="I build what I recommend."
+          intro="Every pattern I bring to a client, I've shipped myself: AI desktops, agents, retrieval systems and automation, running for real."
+        />
 
         <motion.div
           ref={ref}

@@ -1,40 +1,25 @@
 'use client';
 
+import SectionHeader from './SectionHeader';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 
 const FOCUS_AREAS = [
-  { icon: '⬡', label: 'AI Agents', desc: 'Multi-agent systems coordinating tasks across platforms' },
-  { icon: '⬡', label: 'Automation', desc: 'Intelligent communication and workflow pipelines' },
-  { icon: '⬡', label: 'Data Systems', desc: 'Structuring unorganized data into usable infrastructure' },
-  { icon: '⬡', label: 'Operations', desc: 'Reducing manual work in operations-heavy businesses' },
+  { icon: '⬡', label: 'AI Consulting', desc: 'Finding where AI pays off in your business, and what to skip' },
+  { icon: '⬡', label: 'Automation', desc: 'Inbox, intake, quotes and reports that run themselves' },
+  { icon: '⬡', label: 'AI Agents', desc: 'Assistants and agents that do real work, with a person in charge' },
+  { icon: '⬡', label: 'Enablement', desc: 'Training teams so the tools actually get used' },
 ];
-
-function SectionHeader({ number, title }: { number: string; title: string }) {
-  return (
-    <div className="flex items-center gap-4 mb-12">
-      <span className="section-number hidden sm:inline">{number}</span>
-      <div className="w-8 h-px hidden sm:block" style={{ background: 'var(--glass-border)' }} />
-      <h2
-        className="text-3xl lg:text-4xl font-bold"
-        style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
-      >
-        {title}
-      </h2>
-      <div className="flex-1 h-px" style={{ background: 'var(--glass-border)' }} />
-    </div>
-  );
-}
 
 export default function About() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="about" className="relative py-28 lg:pl-20">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16">
-        <SectionHeader number="01 / ABOUT" title="About Me" />
+    <section id="about" className="relative py-28 scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <SectionHeader eyebrow="About" title="An engineer who understands how businesses actually run." />
 
         <motion.div
           ref={ref}
@@ -52,10 +37,11 @@ export default function About() {
               className="text-lg leading-relaxed"
               style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}
             >
-              I design and build AI-powered systems that solve real business problems — from{' '}
-              <span style={{ color: 'var(--cream)' }}>support automation and document intelligence</span>{' '}
-              to multi-agent platforms that replace entire workflows. My focus is on production-grade
-              systems that work, not experiments that demo well.
+              I help small businesses put AI to work: finding the tasks that eat the most hours,
+              building the{' '}
+              <span style={{ color: 'var(--cream)' }}>automations, agents and assistants</span> that
+              take them over, and making sure the team trusts and uses them. I care about systems
+              that work in production, not demos that look good in a meeting.
             </motion.p>
 
             <motion.p
@@ -65,11 +51,12 @@ export default function About() {
               className="text-lg leading-relaxed"
               style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}
             >
-              I&apos;m currently transitioning into AI engineering after years in{' '}
+              Before AI engineering I spent years in{' '}
               <span style={{ color: 'var(--gold)' }}>enterprise SaaS</span> — first as a Tier III
               Technical Engineer, then as an Enablement Manager at WalkMe, now acquired by SAP. That
-              background gives me something most AI engineers don&apos;t have: I understand how
-              enterprise software actually gets used, where it breaks, and what teams need from it.
+              background gives me something most AI engineers don&apos;t have: I know how software
+              actually gets adopted, where it breaks, and what it takes to get a team to change how
+              they work.
             </motion.p>
 
             <motion.p
@@ -79,9 +66,10 @@ export default function About() {
               className="text-lg leading-relaxed"
               style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}
             >
-              My goal is to build AI systems that close the gap between what&apos;s{' '}
-              <span style={{ color: 'var(--cream)' }}>technically possible</span> and what businesses
-              can actually use.
+              Today I run my own company on a team of AI agents and I&apos;m building{' '}
+              <span style={{ color: 'var(--cream)' }}>WispOS Desktop</span>, an AI desktop where the
+              work happens in front of you. Everything I recommend to clients, I use myself first.
+              Based in Raleigh, NC, working with businesses anywhere.
             </motion.p>
           </div>
 
@@ -156,7 +144,7 @@ export default function About() {
                   className="text-xs"
                   style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream)' }}
                 >
-                  WispOS
+                  WispOS Desktop
                 </span>
               </span>
             </div>

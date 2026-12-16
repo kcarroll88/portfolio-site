@@ -1,231 +1,97 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import ChatInterface from './ChatInterface';
+import { BOOK_HREF, BOOK_LABEL } from '@/lib/site';
 
-const TAGLINES = [
-  'AI Systems Builder',
-  'Automation Architect',
-  'Systems Designer',
-  'AI-Powered Infrastructure',
+const PROOF = [
+  { value: 'WispOS Desktop', label: 'AI desktop I design & build' },
+  { value: '166 RPS', label: 'production RAG platform, load tested' },
+  { value: '5+ yrs', label: 'enterprise SaaS, enablement & support' },
 ];
 
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+});
+
 export default function Hero() {
-  const [taglineIndex, setTaglineIndex] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [deleting, setDeleting] = useState(false);
-
-  // Typewriter effect for taglines
-  useEffect(() => {
-    const current = TAGLINES[taglineIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!deleting && displayed.length < current.length) {
-      timeout = setTimeout(() => {
-        setDisplayed(current.slice(0, displayed.length + 1));
-      }, 60);
-    } else if (!deleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setDeleting(true), 2400);
-    } else if (deleting && displayed.length > 0) {
-      timeout = setTimeout(() => {
-        setDisplayed(displayed.slice(0, -1));
-      }, 35);
-    } else if (deleting && displayed.length === 0) {
-      setDeleting(false);
-      setTaglineIndex((i) => (i + 1) % TAGLINES.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayed, deleting, taglineIndex]);
-
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center lg:pl-20"
-    >
-      <div className="w-full max-w-7xl mx-auto px-6 lg:px-16 py-20">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
-          {/* Left — Identity */}
+    <section id="hero" className="relative min-h-screen flex items-center pt-24">
+      <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-16">
+        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
           <div>
-            {/* Location pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 mb-8"
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ background: 'var(--gold)' }}
-              />
-              <span
-                className="text-xs tracking-[0.2em] uppercase"
-                style={{
-                  fontFamily: 'var(--font-jetbrains-mono)',
-                  color: 'var(--cream-muted)',
-                }}
-              >
-                Raleigh, NC
-              </span>
+            <motion.div {...rise(0.15)} className="pill mb-8">
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#28CA41' }} />
+              Taking new clients · Raleigh &amp; remote
             </motion.div>
 
-            {/* Name */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
+            <motion.h1
+              {...rise(0.3)}
+              className="text-[2.6rem] leading-[1.05] sm:text-6xl xl:text-[4.1rem] font-bold tracking-tight mb-6"
+              style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
             >
-              <p
-                className="text-base mb-2"
-                style={{
-                  fontFamily: 'var(--font-jetbrains-mono)',
-                  color: 'var(--cream-muted)',
-                }}
-              >
-                Hey, I&apos;m
-              </p>
-              <h1
-                className="text-5xl lg:text-8xl font-bold leading-none tracking-tight mb-6"
-                style={{
-                  fontFamily: 'var(--font-space-grotesk)',
-                  color: 'var(--cream)',
-                }}
-              >
-                Keenan
-                <br />
-                <span style={{ color: 'var(--gold)' }}>Carroll</span>
-              </h1>
-            </motion.div>
+              Put AI to work
+              <br />
+              in your business.
+              <br />
+              <span className="text-gold-gradient">Not just in a chat box.</span>
+            </motion.h1>
 
-            {/* Typewriter tagline */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="mb-8 h-8 flex items-center"
-            >
-              <span
-                className="text-xl lg:text-2xl"
-                style={{
-                  fontFamily: 'var(--font-jetbrains-mono)',
-                  color: 'var(--cream-muted)',
-                }}
-              >
-                {displayed}
-                <span
-                  className="animate-blink ml-0.5"
-                  style={{ color: 'var(--gold)' }}
-                >
-                  |
-                </span>
-              </span>
-            </motion.div>
-
-            {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.75 }}
-              className="text-base lg:text-lg leading-relaxed max-w-lg mb-10"
-              style={{
-                fontFamily: 'var(--font-body)',
-                color: 'var(--cream-muted)',
-              }}
+              {...rise(0.45)}
+              className="text-lg lg:text-xl leading-relaxed max-w-xl mb-10"
+              style={{ fontFamily: 'var(--font-body)', color: 'var(--cream-muted)' }}
             >
-              I design and build AI-powered systems that automate real-world business operations —
-              bridging the gap between AI capability and{' '}
-              <span style={{ color: 'var(--cream)' }}>real-world execution</span>.
+              I&apos;m <span style={{ color: 'var(--cream)' }}>Keenan Carroll</span>, an AI engineer and
+              consultant. I help small businesses find where AI saves real hours, then build the
+              automations, agents and assistants that do the work, and train your team to run them.
             </motion.p>
 
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 }}
-              className="flex flex-wrap gap-4"
-            >
-              <button onClick={scrollToProjects} className="btn-primary">
-                View Work
-              </button>
-              <button onClick={scrollToContact} className="btn-ghost">
-                Get In Touch
-              </button>
+            <motion.div {...rise(0.6)} className="flex flex-wrap gap-4 mb-14">
+              <a href={BOOK_HREF} className="btn-solid btn-lg">
+                {BOOK_LABEL}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#services" className="btn-ghost btn-lg">
+                See how I help
+              </a>
             </motion.div>
 
-            {/* Scroll hint */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.4 }}
-              className="mt-16 hidden lg:flex items-center gap-3"
+            <motion.dl
+              {...rise(0.75)}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl pt-8"
+              style={{ borderTop: '1px solid var(--glass-border-subtle)' }}
             >
-              <div className="flex flex-col gap-1">
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="w-0.5 h-4 mx-auto"
-                  style={{ background: 'var(--cream-dim)' }}
-                />
-              </div>
-              <span
-                className="text-xs tracking-widest uppercase"
-                style={{
-                  fontFamily: 'var(--font-jetbrains-mono)',
-                  color: 'var(--cream-dim)',
-                }}
-              >
-                Scroll
-              </span>
-            </motion.div>
+              {PROOF.map((p) => (
+                <div key={p.label}>
+                  <dt
+                    className="text-lg font-semibold mb-1"
+                    style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--gold-light)' }}
+                  >
+                    {p.value}
+                  </dt>
+                  <dd className="text-xs leading-snug" style={{ color: 'var(--cream-dim)', fontFamily: 'var(--font-body)' }}>
+                    {p.label}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
           </div>
 
-          {/* Right — Chat */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.7 }}
-            className="hidden lg:flex flex-col"
+            className="flex flex-col w-full lg:w-auto"
           >
-            <p
-              className="text-xs tracking-[0.2em] uppercase mb-4 text-center"
-              style={{
-                fontFamily: 'var(--font-jetbrains-mono)',
-                color: 'var(--cream-dim)',
-              }}
-            >
-              Chat with my AI ↓
-            </p>
+            <p className="eyebrow mb-4 lg:text-center">Not sure where to start? Ask my AI ↓</p>
             <ChatInterface />
           </motion.div>
         </div>
-
-        {/* Mobile chat below */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="lg:hidden mt-12"
-        >
-          <p
-            className="text-xs tracking-[0.2em] uppercase mb-4"
-            style={{
-              fontFamily: 'var(--font-jetbrains-mono)',
-              color: 'var(--cream-dim)',
-            }}
-          >
-            Chat with my AI ↓
-          </p>
-          <ChatInterface />
-        </motion.div>
       </div>
     </section>
   );

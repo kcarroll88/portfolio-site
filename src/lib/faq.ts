@@ -1,0 +1,26 @@
+export const FAQ = [
+  {
+    q: 'Do I need to know anything about AI to work with you?',
+    a: "No. You need to know your business; I bring the AI side. Everything I build comes with plain-English training and a written guide, so your team can run it without me.",
+  },
+  {
+    q: 'What size of business do you work with?',
+    a: 'Mostly small businesses and teams of roughly 2 to 50 people: service businesses, agencies, offices and operators with more work than hands. If AI can save your team hours every week, we should talk.',
+  },
+  {
+    q: 'What does a first engagement look like?',
+    a: "It starts with a free 30-minute call. If there's a fit, we do an AI Opportunity Audit: I learn how your week runs and give you a ranked plan of the top wins and what each is worth. Then, if you want, I build the first one and we measure the result.",
+  },
+  {
+    q: 'Will AI replace my staff?',
+    a: "That's not the goal. The goal is to take the copying, retyping and repetitive writing off their plate so they spend time on customers and judgment calls. A person stays in charge of anything that touches money or customers.",
+  },
+  {
+    q: 'Is my data safe?',
+    a: "Your data is handled on purpose, not by accident. I design each system so it only touches the data it needs, keep different customers' data separate, and use providers and settings that don't train on your information. We agree on what goes where before anything is built.",
+  },
+  {
+    q: 'Do you work remotely?',
+    a: "Yes. I'm based in Raleigh, North Carolina and work with businesses anywhere over video calls, with in-person sessions around the Triangle when it helps.",
+  },
+];

@@ -1,5 +1,6 @@
 'use client';
 
+import SectionHeader from './SectionHeader';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
@@ -50,19 +51,9 @@ export default function Experience() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="experience" className="relative py-28 lg:pl-20">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16">
-        <div className="flex items-center gap-4 mb-12">
-          <span className="section-number hidden sm:inline">03 / EXPERIENCE</span>
-          <div className="w-8 h-px hidden sm:block" style={{ background: 'var(--glass-border)' }} />
-          <h2
-            className="text-3xl lg:text-4xl font-bold"
-            style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
-          >
-            Where I&apos;ve Been
-          </h2>
-          <div className="flex-1 h-px" style={{ background: 'var(--glass-border)' }} />
-        </div>
+    <section id="experience" className="relative py-28 scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <SectionHeader eyebrow="Background" title="Years inside software companies, now building AI." />
 
         <div ref={ref} className="relative">
           {/* Timeline line */}

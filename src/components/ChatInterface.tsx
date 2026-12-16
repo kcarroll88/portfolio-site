@@ -23,7 +23,7 @@ export default function ChatInterface() {
 
   // Typing effect for greeting
   useEffect(() => {
-    const fullGreeting = "Hi — I'm Keenan's AI. Ask me anything about his work, projects, or background.";
+    const fullGreeting = "Hi — I'm Keenan's AI. Ask me how AI could help your business, or anything about his work.";
     let i = 0;
     const timer = setInterval(() => {
       if (i <= fullGreeting.length) {
@@ -53,7 +53,7 @@ export default function ChatInterface() {
     setStreamingText('');
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch('/api/chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: updated }),
@@ -95,7 +95,7 @@ export default function ChatInterface() {
 
   return (
     <div
-      className="glass rounded-xl overflow-hidden flex flex-col glow-gold w-full lg:w-auto"
+      className="glass rounded-xl overflow-hidden flex flex-col glow-gold w-full lg:w-[460px]"
       style={{ height: '420px', maxWidth: '480px' }}
     >
       {/* Terminal header */}

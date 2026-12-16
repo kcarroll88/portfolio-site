@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import CustomCursor from '@/components/CustomCursor';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -22,15 +23,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Keenan Carroll — AI Builder & Systems Designer',
-  description:
-    'Keenan Carroll designs and builds AI-powered systems that automate real-world business operations. Based in Raleigh, NC.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: '%s | Keenan Carroll' },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    'AI consultant',
+    'AI consulting for small business',
+    'AI automation',
+    'AI agents',
+    'AI engineer Raleigh',
+    'business process automation',
+    'AI training for teams',
+  ],
+  authors: [{ name: 'Keenan Carroll', url: SITE_URL }],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Keenan Carroll — AI Builder & Systems Designer',
-    description:
-      'Building AI-powered infrastructure for real-world operations. Based in Raleigh, NC.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: 'Keenan Carroll',
+    locale: 'en_US',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
