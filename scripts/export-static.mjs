@@ -49,24 +49,26 @@ for (const file of walk(out)) {
   if (!/\.(html|js|css|txt)$/.test(file)) continue;
   const text = fs.readFileSync(file, 'utf8');
   if (!text.includes('/__kp_static__')) continue;
-  // Pages sit at any depth now (articles/<slug>/index.html), so climb back to out/.
-  const up = '../'.repeat(path.relative(out, path.dirname(file)).split(path.sep).filter(Boolean).length);
-  const to = file.endsWith('.css') ? '../../' : file.endsWith('.js') ? './_next/' : `${up || './'}_next/`;
-  const bare = file.endsWith('.html') || file.endsWith('.txt') ? (up ? up.slice(0, -1) : '.') : '.';
+  // Pages at any depth (articles/<slug>/index.html) get a <base> pointing at out/
+  // in step 3b, so every page resolves assets like the top one does.
+  const to = file.endsWith('.css') ? '../../' : './_next/';
+  const bare = '.';
   // The bare prefix also appears in the RSC payload ("assetPrefix").
   fs.writeFileSync(file, text.replaceAll(prefix, to).replaceAll('/__kp_static__', bare));
 }
 
 // 3b. Site links are root-absolute (/articles/, /#services); on file:// they
-//     must point at the right index.html relative to each page.
+//     must name an index.html. Nested pages get <base href="../../"> so these
+//     links, the assets and webpack's runtime chunk loads all resolve from out/.
 for (const file of walk(out)) {
   if (!file.endsWith('.html')) continue;
   const up = '../'.repeat(path.relative(out, path.dirname(file)).split(path.sep).filter(Boolean).length);
-  const html = fs.readFileSync(file, 'utf8').replace(/href="\/(?!\/|_next\/)([^"#?]*)([^"]*)"/g, (whole, p, rest) => {
-    if (p && !p.endsWith('/') && path.extname(p)) return `href="${up}${p}${rest}"`;
+  let html = fs.readFileSync(file, 'utf8').replace(/href="\/(?!\/|_next\/)([^"#?]*)([^"]*)"/g, (whole, p, rest) => {
+    if (p && !p.endsWith('/') && path.extname(p)) return `href="${p}${rest}"`;
     const dir = p && !p.endsWith('/') ? `${p}/` : p;
-    return `href="${up}${dir}index.html${rest}"`;
+    return `href="${dir}index.html${rest}"`;
   });
+  if (up) html = html.replace('<head>', `<head><base href="${up}">`);
   fs.writeFileSync(file, html);
 }
 
@@ -76,14 +78,13 @@ const htmlFiles = walk(out).filter((f) => f.endsWith('.html'));
 for (const abs of htmlFiles) {
   const rel = path.relative(out, abs);
   const base = rel.replace(/\.html$/, '').replaceAll(path.sep, '__');
-  const up = '../'.repeat(rel.split(path.sep).length - 1);
   let n = 0;
   let html = fs.readFileSync(abs, 'utf8');
   html = html.replace(/<script((?:(?!\bsrc=)[^>])*)>([\s\S]*?)<\/script>/g, (whole, attrs, body) => {
     if (!body.trim() || /type="application\/(ld\+)?json"/.test(attrs)) return whole;
     const name = `_inline/${base}-${n++}.js`;
     fs.writeFileSync(path.join(out, name), body);
-    return `<script${attrs} src="${up || './'}${name}"></script>`;
+    return `<script${attrs} src="./${name}"></script>`;
   });
   fs.writeFileSync(abs, html);
 }

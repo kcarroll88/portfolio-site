@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_LINKS, BOOK_HREF } from '@/lib/site';
 
 export default function Navigation() {
@@ -109,37 +108,36 @@ export default function Navigation() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden overflow-hidden px-6"
-          >
-            <div className="pb-6 pt-2">
-              {NAV_LINKS.map(({ href, label }) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block py-3 text-base border-b"
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    color: 'var(--cream-muted)',
-                    borderColor: 'var(--glass-border-subtle)',
-                  }}
-                >
-                  {label}
-                </a>
-              ))}
-              <a href={BOOK_HREF} className="btn-solid mt-5 w-full justify-center inline-flex">
-                Book a free intro call
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always rendered (hidden when closed) so its links are in the server HTML. */}
+      <div
+        className="lg:hidden overflow-hidden px-6 transition-all duration-300"
+        style={{
+          maxHeight: mobileOpen ? '28rem' : 0,
+          opacity: mobileOpen ? 1 : 0,
+          visibility: mobileOpen ? 'visible' : 'hidden',
+        }}
+      >
+        <div className="pb-6 pt-2">
+          {NAV_LINKS.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setMobileOpen(false)}
+              className="block py-3 text-base border-b"
+              style={{
+                fontFamily: 'var(--font-body)',
+                color: 'var(--cream-muted)',
+                borderColor: 'var(--glass-border-subtle)',
+              }}
+            >
+              {label}
+            </a>
+          ))}
+          <a href={BOOK_HREF} className="btn-solid mt-5 w-full justify-center inline-flex">
+            Book a free intro call
+          </a>
+        </div>
+      </div>
     </header>
   );
 }
