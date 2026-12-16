@@ -111,7 +111,7 @@ const ARROW = (
 
 function FeaturedProject({ project }: { project: Project }) {
   return (
-    <div className="beam rounded-2xl">
+    <div>
       <div className="card featured-card rounded-2xl p-8 lg:p-12 relative overflow-hidden">
         <div className="grid lg:grid-cols-[1fr_minmax(0,440px)] gap-10 lg:gap-14 items-center relative z-10">
           <div>
@@ -143,7 +143,7 @@ function FeaturedProject({ project }: { project: Project }) {
 
             <div className="flex flex-wrap items-center gap-3 mb-8">
               {project.link && (
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-solid magnetic btn-shine">
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-solid">
                   {project.linkLabel ?? 'Visit'}
                   {ARROW}
                 </a>
@@ -168,7 +168,7 @@ function FeaturedProject({ project }: { project: Project }) {
             </div>
           </div>
 
-          <div data-tilt="6" className="tilt">
+          <div>
             <DesktopMock />
           </div>
         </div>
@@ -188,7 +188,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       transition={{ delay: index * 0.1 }}
       className="card p-6 flex flex-col gap-4 group transition-all duration-300 relative overflow-hidden"
       style={{
-        border: hovered ? '1px solid rgba(201, 150, 58, 0.3)' : '1px solid var(--glass-border-subtle)',
+        border: hovered ? '1px solid var(--card-border-hover)' : '1px solid var(--glass-border-subtle)',
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

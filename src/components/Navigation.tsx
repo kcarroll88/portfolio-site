@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { NAV_LINKS } from '@/lib/site';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -43,7 +44,7 @@ export default function Navigation() {
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
-        background: scrolled || mobileOpen ? 'rgba(6, 12, 24, 0.72)' : 'transparent',
+        background: scrolled || mobileOpen ? 'var(--nav-bg)' : 'transparent',
         backdropFilter: scrolled || mobileOpen ? 'blur(16px) saturate(140%)' : 'none',
         WebkitBackdropFilter: scrolled || mobileOpen ? 'blur(16px) saturate(140%)' : 'none',
         borderBottom: `1px solid ${scrolled || mobileOpen ? 'var(--glass-border-subtle)' : 'transparent'}`,
@@ -94,7 +95,8 @@ export default function Navigation() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href="/#contact" className="btn-solid btn-shine hidden sm:inline-flex">
+          <ThemeToggle />
+          <a href="/#contact" className="btn-solid hidden sm:inline-flex">
             Get in touch
           </a>
           <button

@@ -1,1 +1,1 @@
-(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])
+try{if(localStorage.getItem('kc-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}

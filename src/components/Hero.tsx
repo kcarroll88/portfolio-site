@@ -36,7 +36,7 @@ export default function Hero() {
             >
               One AI engineer.
               <br />
-              <span className="text-gold-gradient text-shimmer">A team&apos;s worth of output.</span>
+              <span className="text-gold-gradient">A team&apos;s worth of output.</span>
             </motion.h1>
 
             <motion.p
@@ -51,7 +51,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...rise(0.6)} className="flex flex-wrap gap-4 mb-14">
-              <a href={HIRE_HREF} className="btn-solid btn-lg magnetic btn-shine">
+              <a href={HIRE_HREF} className="btn-solid btn-lg">
                 {HIRE_LABEL}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -67,7 +67,7 @@ export default function Hero() {
               className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl"
             >
               {PROOF.map((p) => (
-                <div key={p.label} className="stat spot">
+                <div key={p.label} className="stat">
                   <dt
                     className="text-lg font-semibold mb-1"
                     style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--gold-light)' }}
@@ -89,10 +89,8 @@ export default function Hero() {
             className="flex flex-col w-full lg:w-auto"
           >
             <p className="eyebrow mb-4 lg:text-center">Not sure where to start? Ask my AI ↓</p>
-            <div className="hero-chat" data-tilt="5">
-              <div className="beam rounded-xl">
-                <ChatInterface />
-              </div>
+            <div className="hero-chat">
+              <ChatInterface />
             </div>
           </motion.div>
         </div>

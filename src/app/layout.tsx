@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import CustomCursor from '@/components/CustomCursor';
-import Backdrop from '@/components/Backdrop';
 import Effects from '@/components/Effects';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
@@ -55,6 +53,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const THEME_INIT = `try{if(localStorage.getItem('kc-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: {
@@ -64,11 +64,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      suppressHydrationWarning
     >
-      <body className="noise">
-        <Backdrop />
+      <head>
+        {/* Apply a saved dark-mode choice before paint (light is the default). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
+      <body>
         <Effects />
-        <CustomCursor />
         {children}
       </body>
     </html>
