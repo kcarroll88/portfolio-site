@@ -35,7 +35,8 @@ const PROJECTS: Project[] = [
     description:
       "The first WispOS, and where Desktop started: an agent, Wisper, that sits over whatever app you're in. You ask once; she hands the work to the agent that owns it, keeps it moving while you're away, and comes back when it's done or needs your call. Built around making apps with Wisper: describe a tool, game or agent and she builds it, packs it as a .wapp and installs it, with an App Store to share them. Mac and Windows, still available to download.",
     stack: ['Tauri 2', 'Rust', 'JavaScript', 'Swift', 'Kotlin', 'Claude Code'],
-    link: 'https://wisp-os.com/original/',
+    link: 'https://wisp-os.com/early-access/#original',
+    linkLabel: 'Download',
     status: 'live',
   },
   {
@@ -44,7 +45,7 @@ const PROJECTS: Project[] = [
     description:
       "A native tiling window manager for macOS in the shape of Hyprland — dwindle layout, gaps, a hyprland.conf-style config file, vim keybindings and five workspaces, plus a canvas that paints the desktop beneath your windows. Written in Swift straight against the macOS Accessibility API with no dependencies and no bundled runtime, so the whole window manager ships as a signed, notarized 1 MB app. System Integrity Protection stays on and it asks for one permission instead of five. The first release from WispOS.",
     stack: ['Swift 6', 'AppKit', 'macOS Accessibility API', 'Core Graphics', 'Swift Package Manager'],
-    link: 'https://wisp-os.com/download',
+    link: 'https://wisp-os.com/hyprmac/',
     status: 'live',
   },
   {
@@ -53,9 +54,8 @@ const PROJECTS: Project[] = [
     description:
       'A hybrid RAG sales assistant built with LangChain and Claude. Answers competitive questions by searching internal battlecards and playbooks, live web data, or both — depending on what the question needs. Uses a ReAct agent to reason step-by-step and pick the right tool for each query. Includes an LLM-as-judge eval suite scoring answers on relevance, groundedness, and completeness.',
     stack: ['Python', 'LangChain', 'Anthropic Claude', 'Voyage AI', 'ChromaDB', 'Tavily', 'Streamlit', 'Docker', 'Railway'],
-    link: 'https://apex-sales-intel-production.up.railway.app',
-    password: 'apex2026',
-    status: 'live',
+    link: 'https://github.com/kcarroll88/sales-intel',
+    status: 'complete',
   },
   {
     name: 'Meridian Platform',
@@ -81,8 +81,8 @@ const PROJECTS: Project[] = [
     description:
       'An AI-powered health scoring dashboard for CRM account managers. Claude analyzes each customer account across login activity, support tickets, email engagement, NPS, and sentiment — producing a 1–100 health score, a risk classification (Healthy / Warning / Critical), and specific recommended actions per account. Includes automated daily digest reports and an optional 8am scheduler.',
     stack: ['Python', 'Anthropic Claude', 'Streamlit', 'Resend'],
-    link: 'https://crm-customer-health-monitor-gx3eohgt2yw2tczeuunckl.streamlit.app',
-    status: 'live',
+    link: 'https://github.com/kcarroll88/crm-customer-health-monitor',
+    status: 'complete',
   },
   {
     name: 'Walker',

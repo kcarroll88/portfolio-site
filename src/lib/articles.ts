@@ -341,7 +341,7 @@ Most AI today lives in a chat box. You ask, it answers, and then you do the actu
 
 [WispOS Desktop](https://wisp-os.com/) is a desktop for your Mac or Windows PC with an AI, Wisper, built into it. You ask for something, and you watch her do it in front of you: the email gets written in Mail, the page unfolds on screen, the app or game gets built while you watch. She uses the AI you already have, and the work happens where you can see it and step in.
 
-Desktop grew out of the [original WispOS](https://wisp-os.com/original/), which put an agent on top of your existing computer. Desktop goes further and makes the whole workspace hers to work in, with you watching.
+Desktop grew out of the [original WispOS](https://wisp-os.com/early-access/#original), which put an agent on top of your existing computer. Desktop goes further and makes the whole workspace hers to work in, with you watching.
 
 ## Why "in front of you" matters
 
