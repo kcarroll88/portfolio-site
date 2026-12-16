@@ -95,7 +95,7 @@ export default function ChatInterface() {
 
   return (
     <div
-      className="glass rounded-xl overflow-hidden flex flex-col glow-gold w-full lg:w-[460px]"
+      className="glass chat-window rounded-xl overflow-hidden flex flex-col w-full lg:w-[460px]"
       style={{ height: '420px', maxWidth: '480px' }}
     >
       {/* Terminal header */}

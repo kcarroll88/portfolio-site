@@ -6,6 +6,22 @@ import { NAV_LINKS } from '@/lib/site';
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+
+  // Scroll-spy: underline the nav link for the section in view (home page only).
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.href.split('#')[1]).filter(Boolean) as string[];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     // On small screens the home page scrolls inside #scroll-root, elsewhere the window scrolls.
@@ -27,10 +43,10 @@ export default function Navigation() {
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
-        background: scrolled || mobileOpen ? 'rgba(8, 22, 42, 0.82)' : 'transparent',
+        background: scrolled || mobileOpen ? 'rgba(6, 12, 24, 0.72)' : 'transparent',
         backdropFilter: scrolled || mobileOpen ? 'blur(16px) saturate(140%)' : 'none',
         WebkitBackdropFilter: scrolled || mobileOpen ? 'blur(16px) saturate(140%)' : 'none',
-        borderBottom: `1px solid ${scrolled || mobileOpen ? 'var(--glass-border)' : 'transparent'}`,
+        borderBottom: `1px solid ${scrolled || mobileOpen ? 'var(--glass-border-subtle)' : 'transparent'}`,
       }}
     >
       <nav
@@ -69,7 +85,7 @@ export default function Navigation() {
             <a
               key={href}
               href={href}
-              className="nav-link text-sm"
+              className={`nav-link text-sm ${active && href.endsWith(`#${active}`) ? 'active' : ''}`}
               style={{ fontFamily: 'var(--font-body)' }}
             >
               {label}
@@ -78,7 +94,7 @@ export default function Navigation() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href="/#contact" className="btn-solid hidden sm:inline-flex">
+          <a href="/#contact" className="btn-solid btn-shine hidden sm:inline-flex">
             Get in touch
           </a>
           <button

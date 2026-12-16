@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import CustomCursor from '@/components/CustomCursor';
+import Backdrop from '@/components/Backdrop';
+import Effects from '@/components/Effects';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
@@ -64,6 +66,8 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="noise">
+        <Backdrop />
+        <Effects />
         <CustomCursor />
         {children}
       </body>

@@ -19,7 +19,8 @@ const rise = (delay: number) => ({
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-24">
+    <section id="hero" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
+      <div className="hero-glow" aria-hidden="true" />
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-16">
         <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
           <div>
@@ -35,7 +36,7 @@ export default function Hero() {
             >
               One AI engineer.
               <br />
-              <span className="text-gold-gradient">A team&apos;s worth of output.</span>
+              <span className="text-gold-gradient text-shimmer">A team&apos;s worth of output.</span>
             </motion.h1>
 
             <motion.p
@@ -50,7 +51,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...rise(0.6)} className="flex flex-wrap gap-4 mb-14">
-              <a href={HIRE_HREF} className="btn-solid btn-lg">
+              <a href={HIRE_HREF} className="btn-solid btn-lg magnetic btn-shine">
                 {HIRE_LABEL}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -63,11 +64,10 @@ export default function Hero() {
 
             <motion.dl
               {...rise(0.75)}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl pt-8"
-              style={{ borderTop: '1px solid var(--glass-border-subtle)' }}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl"
             >
               {PROOF.map((p) => (
-                <div key={p.label}>
+                <div key={p.label} className="stat spot">
                   <dt
                     className="text-lg font-semibold mb-1"
                     style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--gold-light)' }}
@@ -89,7 +89,11 @@ export default function Hero() {
             className="flex flex-col w-full lg:w-auto"
           >
             <p className="eyebrow mb-4 lg:text-center">Not sure where to start? Ask my AI ↓</p>
-            <ChatInterface />
+            <div className="hero-chat" data-tilt="5">
+              <div className="beam rounded-xl">
+                <ChatInterface />
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

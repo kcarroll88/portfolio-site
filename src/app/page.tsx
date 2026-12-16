@@ -1,6 +1,6 @@
-import ParticleCanvas from '@/components/ParticleCanvas';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
+import Marquee from '@/components/Marquee';
 import Hire from '@/components/Hire';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
@@ -72,8 +72,8 @@ export default function Home() {
           to the viewport regardless of scroll position */}
       <div id="scroll-root">
         <main className="relative">
-          <ParticleCanvas />
           <Hero />
+          <Marquee />
           <Hire />
           <Services />
           <Process />

@@ -3,6 +3,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import SectionHeader from './SectionHeader';
+import DesktopMock from './DesktopMock';
 
 interface Project {
   name: string;
@@ -102,123 +103,75 @@ const STATUS_STYLES = {
   'coming-soon': { dot: 'var(--gold-light)', label: 'Coming Soon' },
 };
 
+const ARROW = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="w-3.5 h-3.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+  </svg>
+);
+
 function FeaturedProject({ project }: { project: Project }) {
   return (
-    <div
-      className="card rounded-2xl p-8 lg:p-12 relative overflow-hidden group transition-all duration-500"
-      style={{ border: '1px solid rgba(201, 150, 58, 0.25)' }}
-    >
-      {/* Background accent */}
-      <div
-        className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl pointer-events-none transition-opacity duration-500 opacity-10 group-hover:opacity-20"
-        style={{ background: 'var(--gold)', transform: 'translate(30%, -30%)' }}
-      />
-
-      <div className="grid lg:grid-cols-[1fr_auto] gap-8 items-start relative z-10">
-        <div>
-          <div className="flex items-center gap-3 mb-3">
-            <span
-              className="text-xs tracking-widest uppercase"
-              style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--gold)' }}
-            >
-              Pinned · Featured Project
-            </span>
-          </div>
-          <h3
-            className="text-3xl lg:text-4xl font-bold mb-2"
-            style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
-          >
-            {project.name}
-          </h3>
-          <p
-            className="text-base mb-4"
-            style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--gold)' }}
-          >
-            {project.tagline}
-          </p>
-          <p
-            className="text-base leading-relaxed max-w-xl"
-            style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}
-          >
-            {project.description}
-          </p>
-        </div>
-
-        <div className="flex flex-col items-end gap-4">
-          {/* Status */}
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2 h-2 rounded-full animate-pulse"
-              style={{ background: STATUS_STYLES[project.status].dot }}
-            />
-            <span
-              className="text-xs"
-              style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream-muted)' }}
-            >
-              {STATUS_STYLES[project.status].label}
-            </span>
-          </div>
-
-          {/* Link */}
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary w-full flex items-center justify-center gap-2"
-            >
-              {project.linkLabel ?? 'Visit'}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-3.5 h-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-              </svg>
-            </a>
-          )}
-
-          {/* Docs */}
-          {project.docs && (
-            <a
-              href={project.docs.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost w-full flex items-center justify-center gap-2"
-            >
-              {project.docs.label}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-3.5 h-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-              </svg>
-            </a>
-          )}
-
-          {/* Password */}
-          {project.password && (
-            <div className="text-right">
-              <span
-                className="text-xs tracking-widest uppercase block mb-1"
-                style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream-muted)' }}
-              >
-                Demo password
-              </span>
-              <span
-                className="text-sm px-3 py-1 rounded"
-                style={{
-                  fontFamily: 'var(--font-jetbrains-mono)',
-                  color: 'var(--gold)',
-                  background: 'rgba(201, 150, 58, 0.1)',
-                  border: '1px solid rgba(201, 150, 58, 0.2)',
-                }}
-              >
-                {project.password}
+    <div className="beam rounded-2xl">
+      <div className="card featured-card rounded-2xl p-8 lg:p-12 relative overflow-hidden">
+        <div className="grid lg:grid-cols-[1fr_minmax(0,440px)] gap-10 lg:gap-14 items-center relative z-10">
+          <div>
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <span className="eyebrow">Pinned · Featured project</span>
+              <span className="status-chip">
+                <span
+                  className="w-1.5 h-1.5 rounded-full animate-pulse"
+                  style={{ background: STATUS_STYLES[project.status].dot }}
+                />
+                {STATUS_STYLES[project.status].label}
               </span>
             </div>
-          )}
-        </div>
-      </div>
+            <h3
+              className="text-3xl lg:text-5xl font-bold tracking-tight mb-3"
+              style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
+            >
+              {project.name}
+            </h3>
+            <p className="text-lg mb-5 text-gold-gradient font-medium" style={{ fontFamily: 'var(--font-space-grotesk)' }}>
+              {project.tagline}
+            </p>
+            <p
+              className="text-base leading-relaxed max-w-xl mb-8"
+              style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}
+            >
+              {project.description}
+            </p>
 
-      {/* Stack */}
-      <div className="flex flex-wrap gap-2 mt-6 relative z-10">
-        {project.stack.map((tech) => (
-          <span key={tech} className="tag">{tech}</span>
-        ))}
+            <div className="flex flex-wrap items-center gap-3 mb-8">
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-solid magnetic btn-shine">
+                  {project.linkLabel ?? 'Visit'}
+                  {ARROW}
+                </a>
+              )}
+              {project.docs && (
+                <a href={project.docs.href} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-flex items-center gap-2">
+                  {project.docs.label}
+                  {ARROW}
+                </a>
+              )}
+              {project.password && (
+                <span className="text-xs" style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream-muted)' }}>
+                  Demo password <span style={{ color: 'var(--gold)' }}>{project.password}</span>
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span key={tech} className="tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <div data-tilt="6" className="tilt">
+            <DesktopMock />
+          </div>
+        </div>
       </div>
     </div>
   );
