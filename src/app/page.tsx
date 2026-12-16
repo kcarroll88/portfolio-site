@@ -1,6 +1,7 @@
 import ParticleCanvas from '@/components/ParticleCanvas';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
+import Hire from '@/components/Hire';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
 import Projects from '@/components/Projects';
@@ -20,18 +21,21 @@ const jsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${SITE_URL}/#business`,
-      name: 'Keenan Carroll — AI Consulting',
+      name: 'Keenan Carroll — AI Engineering & Consulting',
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       email: EMAIL,
       areaServed: ['Raleigh, NC', 'United States'],
       address: { '@type': 'PostalAddress', addressLocality: 'Raleigh', addressRegion: 'NC', addressCountry: 'US' },
       founder: { '@id': `${SITE_URL}/#person` },
-      knowsAbout: ['AI consulting', 'Workflow automation', 'AI agents', 'Retrieval-augmented generation', 'AI training for teams'],
+      knowsAbout: ['AI engineering', 'AI contracting', 'AI consulting', 'Workflow automation', 'AI agents', 'Retrieval-augmented generation', 'AI training for teams'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'AI consulting services',
+        name: 'AI contracting and consulting services',
         itemListElement: [
+          'Contract AI Engineer (embedded)',
+          'Fixed-scope AI build',
+          'Fractional AI lead',
           'AI Opportunity Audit',
           'Workflow Automation',
           'Custom AI Agents & Assistants',
@@ -43,7 +47,7 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
       name: 'Keenan Carroll',
-      jobTitle: 'AI Engineer & Consultant',
+      jobTitle: 'AI Engineer, Contractor & Consultant',
       url: SITE_URL,
       sameAs: [LINKEDIN, GITHUB],
       address: { '@type': 'PostalAddress', addressLocality: 'Raleigh', addressRegion: 'NC', addressCountry: 'US' },
@@ -70,6 +74,7 @@ export default function Home() {
         <main className="relative">
           <ParticleCanvas />
           <Hero />
+          <Hire />
           <Services />
           <Process />
           <Projects />

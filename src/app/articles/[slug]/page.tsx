@@ -6,7 +6,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import ArticleCard from '@/components/ArticleCard';
 import { ARTICLES, formatDate, getArticle } from '@/lib/articles';
-import { BOOK_HREF, BOOK_LABEL, SITE_URL } from '@/lib/site';
+import { BOOK_HREF, BOOK_LABEL, HIRE_HREF, HIRE_LABEL, SITE_URL } from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -85,7 +85,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             </span>
             <div className="text-sm leading-tight" style={{ fontFamily: 'var(--font-body)' }}>
               <p style={{ color: 'var(--cream)' }}>Keenan Carroll</p>
-              <p style={{ color: 'var(--cream-dim)' }}>AI engineer &amp; consultant, Raleigh NC</p>
+              <p style={{ color: 'var(--cream-dim)' }}>AI engineer, contractor &amp; consultant, Raleigh NC</p>
             </div>
           </div>
 
@@ -96,15 +96,20 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <aside className="cta-panel rounded-2xl p-8 lg:p-10 mt-16">
             <p className="eyebrow mb-3">Work with me</p>
             <h2 className="text-2xl font-bold mb-3" style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}>
-              Want help putting this to work in your business?
+              Want this put to work for you?
             </h2>
             <p className="mb-6 leading-relaxed" style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}>
-              I help small businesses find where AI saves real hours, then build it and train the team.
-              Start with a free 30-minute call.
+              Companies hire me on contract to build with AI. Small businesses hire me to find where AI
+              saves real hours, then build it and train the team.
             </p>
-            <a href={BOOK_HREF} className="btn-solid btn-lg">
-              {BOOK_LABEL}
-            </a>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <a href={HIRE_HREF} className="btn-solid btn-lg">
+                {HIRE_LABEL}
+              </a>
+              <a href={BOOK_HREF} className="btn-ghost btn-lg">
+                {BOOK_LABEL}
+              </a>
+            </div>
           </aside>
         </article>
 

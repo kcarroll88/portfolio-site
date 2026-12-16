@@ -1,5 +1,13 @@
 export const FAQ = [
   {
+    q: 'Are you available for contract work?',
+    a: "Yes. Companies can bring me on as a contract AI engineer, part-time or full-time, for a fixed-scope build, or as a fractional AI lead for a few hours a week. I work remotely from Raleigh, NC. Send me the job post or project brief and I'll reply with how I'd approach it.",
+  },
+  {
+    q: 'How can one contractor do the work of a team?',
+    a: "I work with a team of AI agents, each owning one area: code, research, writing, planning. They work in parallel; I set direction, review every result and decide what ships. It's the same setup I use to run my own company, and the same one I can set up for your team.",
+  },
+  {
     q: 'Do I need to know anything about AI to work with you?',
     a: "No. You need to know your business; I bring the AI side. Everything I build comes with plain-English training and a written guide, so your team can run it without me.",
   },

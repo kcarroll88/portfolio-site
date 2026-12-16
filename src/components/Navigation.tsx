@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { NAV_LINKS, BOOK_HREF } from '@/lib/site';
+import { NAV_LINKS } from '@/lib/site';
 
 export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -59,7 +59,7 @@ export default function Navigation() {
               className="text-[0.65rem] tracking-[0.18em] uppercase"
               style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream-dim)' }}
             >
-              AI Consulting
+              AI Engineer &amp; Contractor
             </span>
           </span>
         </a>
@@ -78,8 +78,8 @@ export default function Navigation() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a href={BOOK_HREF} className="btn-solid hidden sm:inline-flex">
-            Book a call
+          <a href="/#contact" className="btn-solid hidden sm:inline-flex">
+            Get in touch
           </a>
           <button
             onClick={() => setMobileOpen((v) => !v)}
@@ -133,8 +133,8 @@ export default function Navigation() {
               {label}
             </a>
           ))}
-          <a href={BOOK_HREF} className="btn-solid mt-5 w-full justify-center inline-flex">
-            Book a free intro call
+          <a href="/#contact" onClick={() => setMobileOpen(false)} className="btn-solid mt-5 w-full justify-center inline-flex">
+            Get in touch
           </a>
         </div>
       </div>

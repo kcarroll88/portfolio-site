@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion';
 import ChatInterface from './ChatInterface';
-import { BOOK_HREF, BOOK_LABEL } from '@/lib/site';
+import { BOOK_HREF, BOOK_LABEL, HIRE_HREF, HIRE_LABEL } from '@/lib/site';
 
 const PROOF = [
+  { value: 'AI agent team', label: 'runs my own company: dev, marketing, finance' },
   { value: 'WispOS Desktop', label: 'AI desktop I design & build' },
   { value: '166 RPS', label: 'production RAG platform, load tested' },
   { value: '5+ yrs', label: 'enterprise SaaS, enablement & support' },
@@ -24,7 +25,7 @@ export default function Hero() {
           <div>
             <motion.div {...rise(0.15)} className="pill mb-8">
               <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#28CA41' }} />
-              Taking new clients · Raleigh &amp; remote
+              Open for contract work · Raleigh &amp; remote
             </motion.div>
 
             <motion.h1
@@ -32,11 +33,9 @@ export default function Hero() {
               className="text-[2.6rem] leading-[1.05] sm:text-6xl xl:text-[4.1rem] font-bold tracking-tight mb-6"
               style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
             >
-              Put AI to work
+              One AI engineer.
               <br />
-              in your business.
-              <br />
-              <span className="text-gold-gradient">Not just in a chat box.</span>
+              <span className="text-gold-gradient">A team&apos;s worth of output.</span>
             </motion.h1>
 
             <motion.p
@@ -44,26 +43,27 @@ export default function Hero() {
               className="text-lg lg:text-xl leading-relaxed max-w-xl mb-10"
               style={{ fontFamily: 'var(--font-body)', color: 'var(--cream-muted)' }}
             >
-              I&apos;m <span style={{ color: 'var(--cream)' }}>Keenan Carroll</span>, an AI engineer and
-              consultant. I help small businesses find where AI saves real hours, then build the
-              automations, agents and assistants that do the work, and train your team to run them.
+              I&apos;m <span style={{ color: 'var(--cream)' }}>Keenan Carroll</span>, an AI engineer who
+              works with a team of AI agents. Companies hire me on contract to build AI agents,
+              assistants and automations, and small businesses hire me to find where AI saves real
+              hours and put it to work.
             </motion.p>
 
             <motion.div {...rise(0.6)} className="flex flex-wrap gap-4 mb-14">
-              <a href={BOOK_HREF} className="btn-solid btn-lg">
-                {BOOK_LABEL}
+              <a href={HIRE_HREF} className="btn-solid btn-lg">
+                {HIRE_LABEL}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <a href="#services" className="btn-ghost btn-lg">
-                See how I help
+              <a href={BOOK_HREF} className="btn-ghost btn-lg">
+                {BOOK_LABEL}
               </a>
             </motion.div>
 
             <motion.dl
               {...rise(0.75)}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl pt-8"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl pt-8"
               style={{ borderTop: '1px solid var(--glass-border-subtle)' }}
             >
               {PROOF.map((p) => (

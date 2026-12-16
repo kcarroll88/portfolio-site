@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
-export const alt = 'Keenan Carroll — AI consulting for small businesses';
+export const alt = 'Keenan Carroll — AI engineer and AI contractor for hire';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -38,15 +38,14 @@ export default function OpengraphImage() {
           >
             KC
           </div>
-          <div style={{ fontSize: 30, color: '#A8A49C', letterSpacing: 4 }}>KEENAN CARROLL · AI CONSULTING</div>
+          <div style={{ fontSize: 30, color: '#A8A49C', letterSpacing: 4 }}>KEENAN CARROLL · AI ENGINEER &amp; CONTRACTOR</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>Put AI to work</div>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>in your business.</div>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, color: '#DBA84A' }}>Not just in a chat box.</div>
+          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>One AI engineer.</div>
+          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, color: '#DBA84A' }}>A team&apos;s worth of output.</div>
         </div>
         <div style={{ fontSize: 28, color: '#A8A49C' }}>
-          Audits · Automation · AI agents · Team training — Raleigh, NC &amp; remote
+          Contract AI engineering · Agents · RAG · Automation — Raleigh, NC &amp; remote
         </div>
       </div>
     ),

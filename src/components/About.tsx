@@ -37,8 +37,9 @@ export default function About() {
               className="text-lg leading-relaxed"
               style={{ color: 'var(--cream-muted)', fontFamily: 'var(--font-body)' }}
             >
-              I help small businesses put AI to work: finding the tasks that eat the most hours,
-              building the{' '}
+              I&apos;m an AI engineer who works with a team of AI agents. Companies bring me on as a
+              contractor to build with AI, and I help small businesses put it to work: finding the
+              tasks that eat the most hours, building the{' '}
               <span style={{ color: 'var(--cream)' }}>automations, agents and assistants</span> that
               take them over, and making sure the team trusts and uses them. I care about systems
               that work in production, not demos that look good in a meeting.

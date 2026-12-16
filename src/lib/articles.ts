@@ -12,6 +12,73 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'hiring-an-ai-contractor',
+    title: 'Hiring an AI contractor: how one engineer covers a small team’s work',
+    description:
+      'Companies are starting to hire AI contractors who bring their own AI and cover work that used to take several people. Here is how that actually works, what to hand one, and how to tell a real one from a prompt-writer.',
+    date: '2026-12-16',
+    readMinutes: 6,
+    tag: 'How I work',
+    body: `
+A new kind of hire is showing up: the AI contractor. One person who brings their own AI setup and covers work that used to need several people: building, researching, writing, testing, documenting.
+
+I work this way every day, so here is what it actually looks like from the inside, and what a company should expect when it hires one.
+
+## It's not about typing faster
+
+The output doesn't come from one person working longer. It comes from a person directing a team of AI agents and staying accountable for the result.
+
+In my own setup, each agent owns one area. One knows a codebase, how to build it and what broke last time. One drafts copy. One researches. One plans and reports back. While one is building, another is drafting and another is checking. My job is the part AI is bad at: deciding what matters, reviewing every result, and saying yes or no before anything ships.
+
+That's why it scales. Five things can be in progress at once, and they all come back to one person who knows the whole picture.
+
+## The habits that make it work
+
+Agents without discipline make a mess quickly. The habits that keep it useful:
+
+1. **One task, one owner.** Every piece of work has exactly one agent responsible for it, with a clear finish line.
+2. **Nothing irreversible without a person.** Agents draft; they don't send, publish or spend without a yes.
+3. **Proof before "done".** Work isn't finished until it has been built, tested and checked the way someone will really use it.
+4. **Write it down.** Decisions and lessons get recorded where the next run will find them, so the work gets better every week instead of starting from zero.
+
+None of this is exotic. It's how a good team lead runs people. The difference is that the team never sleeps and costs a fraction of a headcount.
+
+## What to hand an AI contractor
+
+Good fits are work with a clear output that can be checked:
+
+- **LLM features in your product:** a search, a summarizer, an assistant inside the app.
+- **Internal agents:** research, triage, drafting and routing work, with a person approving.
+- **Assistants that answer from your documents** (RAG), with sources. I wrote a [plain-English explainer on how that works](/articles/ai-that-answers-from-your-documents/).
+- **Automation across your tools:** the copy-paste work between email, CRM and spreadsheets.
+- **Prototypes and proofs of concept** you need in days, not a quarter.
+- **Testing and documentation**, which AI-assisted work makes much cheaper to do properly.
+
+Poor fits are work with no owner on your side, or a goal nobody can describe. AI makes a contractor faster; it doesn't make an unclear brief clear.
+
+## How to tell a real one from a prompt-writer
+
+A few questions sort it out quickly:
+
+- **"Show me something you shipped."** A working system, not a demo video. Ask what broke and how they fixed it.
+- **"How do you check the AI's work?"** You want a concrete answer about tests, review and who approves what.
+- **"What happens to the work when you leave?"** It should be documented and runnable by your team.
+- **"Where does our data go?"** They should know which providers and settings they use, and why.
+
+## Three ways to bring one in
+
+- **Embedded:** part-time or full-time on contract, working in your repo, tickets and chat like any engineer.
+- **Fixed scope:** one clearly defined system, built, tested and handed over.
+- **Fractional lead:** a few hours a week deciding where AI goes first and reviewing what gets built.
+
+## Working with me
+
+This is how I work. I'm an AI engineer in Raleigh, NC, working remotely. I've built a production RAG platform load tested at 166 requests per second, I run my own company on a team of AI agents ([here's how that's set up](/articles/how-i-run-my-company-with-ai-agents/)), and I'm building [WispOS Desktop](/articles/why-im-building-wispos-desktop/), a desktop where AI does its work in front of you.
+
+If you're hiring for an AI role or project, [send me the job post or brief](/#hire) and I'll reply with how I'd approach it.
+`,
+  },
+  {
     slug: 'where-ai-pays-off-in-a-small-business',
     title: 'Where AI actually pays off in a small business',
     description:

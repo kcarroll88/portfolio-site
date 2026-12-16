@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: '%s | Keenan Carroll' },
   description: SITE_DESCRIPTION,
   keywords: [
+    'AI contractor',
+    'contract AI engineer',
+    'freelance AI engineer',
+    'fractional AI lead',
     'AI consultant',
     'AI consulting for small business',
     'AI automation',
