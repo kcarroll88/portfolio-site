@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Effects from '@/components/Effects';
+import Backdrop from '@/components/Backdrop';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const THEME_INIT = `try{if(localStorage.getItem('kc-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
+const THEME_INIT = `try{if(localStorage.getItem('kc-look')==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -64,15 +65,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
     >
       <head>
-        {/* Apply a saved dark-mode choice before paint (light is the default). */}
+        {/* Apply a saved light-mode choice before paint (dark glass is the default). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body>
         <Effects />
+        <Backdrop />
         {children}
       </body>
     </html>

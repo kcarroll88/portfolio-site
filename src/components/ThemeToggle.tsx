@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-// Light is the default look; this switches to the dark palette and remembers the choice.
+// Dark glass is the default look; this switches to the frosted light palette and remembers the choice.
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');
@@ -15,7 +15,7 @@ export default function ThemeToggle() {
     setDark(next);
     document.documentElement.dataset.theme = next ? 'dark' : 'light';
     try {
-      localStorage.setItem('kc-theme', next ? 'dark' : 'light');
+      localStorage.setItem('kc-look', next ? 'dark' : 'light');
     } catch {}
   };
 

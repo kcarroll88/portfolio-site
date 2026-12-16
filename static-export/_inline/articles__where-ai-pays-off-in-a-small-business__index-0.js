@@ -1,1 +1,1 @@
-try{if(localStorage.getItem('kc-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+try{if(localStorage.getItem('kc-look')==='light')document.documentElement.dataset.theme='light'}catch(e){}

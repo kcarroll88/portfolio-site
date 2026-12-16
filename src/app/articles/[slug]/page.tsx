@@ -78,10 +78,10 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           </p>
           <div className="flex items-center gap-3 pb-10 mb-10" style={{ borderBottom: '1px solid var(--glass-border-subtle)' }}>
             <span
-              className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
-              style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--navy-900)', background: 'linear-gradient(135deg, var(--gold-light), var(--gold))' }}
+              className="brand-tile w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+              style={{ fontFamily: 'var(--font-space-grotesk)' }}
             >
-              KC
+              <span>KC</span>
             </span>
             <div className="text-sm leading-tight" style={{ fontFamily: 'var(--font-body)' }}>
               <p style={{ color: 'var(--cream)' }}>Keenan Carroll</p>

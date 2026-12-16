@@ -144,8 +144,8 @@ export default function Hire() {
                 key={t}
                 className="rounded-full px-4 py-2 text-sm"
                 style={{
-                  background: 'rgba(201, 150, 58, 0.06)',
-                  border: '1px solid rgba(201, 150, 58, 0.15)',
+                  background: 'rgba(var(--accent-rgb), 0.06)',
+                  border: '1px solid rgba(var(--accent-rgb), 0.15)',
                   color: 'var(--cream)',
                   fontFamily: 'var(--font-body)',
                 }}

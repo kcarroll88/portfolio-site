@@ -41,12 +41,12 @@ export default function Navigation() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || mobileOpen ? 'nav-scrolled' : ''}`}
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
         background: scrolled || mobileOpen ? 'var(--nav-bg)' : 'transparent',
-        backdropFilter: scrolled || mobileOpen ? 'blur(16px) saturate(140%)' : 'none',
-        WebkitBackdropFilter: scrolled || mobileOpen ? 'blur(16px) saturate(140%)' : 'none',
+        backdropFilter: scrolled || mobileOpen ? 'blur(18px) saturate(160%)' : 'none',
+        WebkitBackdropFilter: scrolled || mobileOpen ? 'blur(18px) saturate(160%)' : 'none',
         borderBottom: `1px solid ${scrolled || mobileOpen ? 'var(--glass-border-subtle)' : 'transparent'}`,
       }}
     >
@@ -56,14 +56,10 @@ export default function Navigation() {
       >
         <a href="/" className="flex items-center gap-3 group" aria-label="Keenan Carroll, home">
           <span
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold tracking-wider transition-colors duration-300"
-            style={{
-              fontFamily: 'var(--font-space-grotesk)',
-              color: 'var(--navy-900)',
-              background: 'linear-gradient(135deg, var(--gold-light), var(--gold))',
-            }}
+            className="brand-tile w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold tracking-wider"
+            style={{ fontFamily: 'var(--font-space-grotesk)' }}
           >
-            KC
+            <span>KC</span>
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
             <span

@@ -1,1 +1,1 @@
-self.__next_f.push([1,"5:I[2846,[],\"\"]\n7:I[8318,[\"222\",\"static/chunks/app/articles/page-8e92952bcd774c89.js\"],\"default\"]\n8:I[4707,[],\"\"]\n9:I[6423,[],\"\"]\na:I[5297,[\"185\",\"static/chunks/app/layout-17af3fad17053755.js\"],\"default\"]\nc:I[1060,[],\"\"]\nd:[]\n"])
+self.__next_f.push([1,"5:I[2846,[],\"\"]\n7:I[8318,[\"222\",\"static/chunks/app/articles/page-c6828498c05866f8.js\"],\"default\"]\n8:I[4707,[],\"\"]\n9:I[6423,[],\"\"]\na:I[5297,[\"185\",\"static/chunks/app/layout-7292ce0ccd58a9e4.js\"],\"default\"]\nc:I[1060,[],\"\"]\nd:[]\n"])

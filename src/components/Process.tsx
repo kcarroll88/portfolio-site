@@ -95,8 +95,8 @@ export default function Process() {
                 key={f}
                 className="rounded-lg p-4 text-sm leading-relaxed"
                 style={{
-                  background: 'rgba(201, 150, 58, 0.06)',
-                  border: '1px solid rgba(201, 150, 58, 0.15)',
+                  background: 'rgba(var(--accent-rgb), 0.06)',
+                  border: '1px solid rgba(var(--accent-rgb), 0.15)',
                   color: 'var(--cream)',
                   fontFamily: 'var(--font-body)',
                 }}

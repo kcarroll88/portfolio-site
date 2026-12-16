@@ -121,7 +121,7 @@ export default function ChatInterface() {
           <div
             className="w-6 h-6 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold mt-0.5"
             style={{
-              background: 'rgba(201, 150, 58, 0.2)',
+              background: 'rgba(var(--accent-rgb), 0.2)',
               border: '1px solid var(--glass-border)',
               color: 'var(--gold)',
               fontFamily: 'var(--font-jetbrains-mono)',
@@ -157,18 +157,18 @@ export default function ChatInterface() {
                   onClick={() => sendMessage(q)}
                   className="text-xs px-2.5 py-1.5 rounded transition-all duration-200"
                   style={{
-                    background: 'rgba(201, 150, 58, 0.08)',
-                    border: '1px solid rgba(201, 150, 58, 0.2)',
+                    background: 'rgba(var(--accent-rgb), 0.08)',
+                    border: '1px solid rgba(var(--accent-rgb), 0.2)',
                     color: 'var(--cream-muted)',
                     fontFamily: 'var(--font-jetbrains-mono)',
                     fontSize: '0.65rem',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'rgba(201, 150, 58, 0.15)';
+                    e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.15)';
                     e.currentTarget.style.color = 'var(--cream)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(201, 150, 58, 0.08)';
+                    e.currentTarget.style.background = 'rgba(var(--accent-rgb), 0.08)';
                     e.currentTarget.style.color = 'var(--cream-muted)';
                   }}
                 >
@@ -193,8 +193,8 @@ export default function ChatInterface() {
                 <p
                   className="text-sm leading-relaxed px-3 py-2 rounded-lg max-w-[85%]"
                   style={{
-                    background: 'rgba(201, 150, 58, 0.1)',
-                    border: '1px solid rgba(201, 150, 58, 0.2)',
+                    background: 'rgba(var(--accent-rgb), 0.1)',
+                    border: '1px solid rgba(var(--accent-rgb), 0.2)',
                     color: 'var(--cream)',
                     fontFamily: 'var(--font-jetbrains-mono)',
                     fontSize: '0.75rem',
@@ -208,7 +208,7 @@ export default function ChatInterface() {
                 <div
                   className="w-6 h-6 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold mt-0.5"
                   style={{
-                    background: 'rgba(201, 150, 58, 0.2)',
+                    background: 'rgba(var(--accent-rgb), 0.2)',
                     border: '1px solid var(--glass-border)',
                     color: 'var(--gold)',
                     fontFamily: 'var(--font-jetbrains-mono)',
@@ -233,7 +233,7 @@ export default function ChatInterface() {
             <div
               className="w-6 h-6 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold mt-0.5"
               style={{
-                background: 'rgba(201, 150, 58, 0.2)',
+                background: 'rgba(var(--accent-rgb), 0.2)',
                 border: '1px solid var(--glass-border)',
                 color: 'var(--gold)',
                 fontFamily: 'var(--font-jetbrains-mono)',
@@ -257,7 +257,7 @@ export default function ChatInterface() {
             <div
               className="w-6 h-6 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold"
               style={{
-                background: 'rgba(201, 150, 58, 0.2)',
+                background: 'rgba(var(--accent-rgb), 0.2)',
                 border: '1px solid var(--glass-border)',
                 color: 'var(--gold)',
                 fontFamily: 'var(--font-jetbrains-mono)',

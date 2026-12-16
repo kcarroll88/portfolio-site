@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          background: 'radial-gradient(circle at 85% 15%, #1E4470 0%, #0B1F3A 55%, #08162A 100%)',
-          color: '#E8E4DC',
+          background: 'radial-gradient(circle at 15% 0%, #1C2E66 0%, #0A0F1E 50%, #05070C 100%)',
+          color: '#ECEFF6',
           fontFamily: 'sans-serif',
         }}
       >
@@ -27,8 +27,9 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 14,
-              background: 'linear-gradient(135deg, #DBA84A, #C9963A)',
-              color: '#0B1F3A',
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(255,255,255,0.16)',
+              color: '#B6C4FF',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -38,13 +39,13 @@ export default function OpengraphImage() {
           >
             KC
           </div>
-          <div style={{ fontSize: 30, color: '#A8A49C', letterSpacing: 4 }}>KEENAN CARROLL · AI ENGINEER &amp; CONTRACTOR</div>
+          <div style={{ fontSize: 30, color: '#A4ABBC', letterSpacing: 4 }}>KEENAN CARROLL · AI ENGINEER &amp; CONTRACTOR</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>One AI engineer.</div>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, color: '#DBA84A' }}>A team&apos;s worth of output.</div>
+          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, color: '#A9B8FF' }}>A team&apos;s worth of output.</div>
         </div>
-        <div style={{ fontSize: 28, color: '#A8A49C' }}>
+        <div style={{ fontSize: 28, color: '#A4ABBC' }}>
           Contract AI engineering · Agents · RAG · Automation — Raleigh, NC &amp; remote
         </div>
       </div>

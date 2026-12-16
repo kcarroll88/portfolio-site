@@ -96,7 +96,7 @@ const PROJECTS: Project[] = [
 ];
 
 const STATUS_STYLES = {
-  live: { dot: '#28CA41', label: 'Live' },
+  live: { dot: 'var(--live)', label: 'Live' },
   'in-progress': { dot: '#FFBD2E', label: 'In Progress' },
   complete: { dot: 'var(--gold)', label: 'Complete' },
   paused: { dot: '#8A8A8A', label: 'Paused' },
@@ -112,7 +112,8 @@ const ARROW = (
 function FeaturedProject({ project }: { project: Project }) {
   return (
     <div>
-      <div className="card featured-card rounded-2xl p-8 lg:p-12 relative overflow-hidden">
+      <div className="card featured-card edge-light rounded-2xl p-8 lg:p-12 relative overflow-hidden">
+        <span className="edge-ring" aria-hidden="true" />
         <div className="grid lg:grid-cols-[1fr_minmax(0,440px)] gap-10 lg:gap-14 items-center relative z-10">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-5">
@@ -257,8 +258,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             style={{
               fontFamily: 'var(--font-jetbrains-mono)',
               color: 'var(--gold)',
-              background: 'rgba(201, 150, 58, 0.1)',
-              border: '1px solid rgba(201, 150, 58, 0.2)',
+              background: 'rgba(var(--accent-rgb), 0.1)',
+              border: '1px solid rgba(var(--accent-rgb), 0.2)',
             }}
           >
             {project.password}

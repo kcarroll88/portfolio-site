@@ -25,7 +25,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
           <div>
             <motion.div {...rise(0.15)} className="pill mb-8">
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#28CA41' }} />
+              <span className="live-dot w-1.5 h-1.5 rounded-full animate-pulse" />
               Open for contract work · Raleigh &amp; remote
             </motion.div>
 
