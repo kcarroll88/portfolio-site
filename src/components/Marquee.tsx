@@ -1,6 +1,7 @@
 // Endless stack ticker under the hero. Pure CSS; the second copy is hidden from screen readers.
 const ITEMS = [
   'Claude',
+  'Claude Code',
   'OpenAI',
   'AI agents',
   'RAG',
@@ -14,6 +15,8 @@ const ITEMS = [
   'Docker',
   'Swift',
   'Kotlin',
+  'n8n',
+  'Make',
   'Workflow automation',
   'Evals',
   'Load testing',

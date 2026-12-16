@@ -21,17 +21,22 @@ const SKILL_GROUPS = [
       'Semantic Search',
       'OpenAI API',
       'Anthropic / Claude API',
+      'Claude Code',
+      'MCP (Model Context Protocol)',
+      'LangSmith',
     ],
   },
   {
     category: 'Automation & Integration',
     icon: '⬡',
     skills: [
+      'n8n',
       'Make (Integromat)',
       'Webhook Architecture',
       'Workflow Automation',
       'LangChain Pipelines',
       'Twilio (SMS/Voice)',
+      'Resend (email)',
       'API Integrations',
       'Event-Driven Systems',
       'Data Pipelines',
@@ -56,20 +61,38 @@ const SKILL_GROUPS = [
     icon: '⬡',
     skills: [
       'Python',
-      'Next.js',
       'TypeScript',
-      'Docker',
-      'Railway',
+      'JavaScript',
+      'Rust',
+      'Swift',
+      'Kotlin',
+      'Next.js',
+      'React',
+      'FastAPI',
+      'Tauri 2',
+      'Astro',
       'Streamlit',
-      'Tavily',
-      'Voyage AI',
+      'REST APIs',
+      'Git',
+      'Full-Stack Prototyping',
+    ],
+  },
+  {
+    category: 'Data & Infrastructure',
+    icon: '⬡',
+    skills: [
+      'PostgreSQL',
       'Supabase',
       'SQLite',
+      'Redis',
       'ChromaDB',
-      'Git',
-      'REST APIs',
+      'Voyage AI',
+      'Tavily',
+      'Docker',
+      'Railway',
+      'Vercel',
+      'Cloudflare Pages',
       'Database Design',
-      'Full-Stack Prototyping',
     ],
   },
 ];
@@ -90,7 +113,7 @@ export default function Skills() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: gi * 0.1, duration: 0.5 }}
-              className="glass rounded-xl overflow-hidden"
+              className="card rounded-xl overflow-hidden md:last:odd:col-span-2"
             >
               <div
                 className="px-5 py-4 flex items-center gap-2"

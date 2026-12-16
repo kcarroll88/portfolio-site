@@ -42,8 +42,9 @@ TECHNICAL SKILLS:
 - Retrieval-Augmented Generation (RAG)
 - Vector embeddings & semantic search (Voyage AI, ChromaDB)
 - API integrations (Anthropic, OpenAI, Google APIs, Square, Spotify, Discord)
-- Automation tools: Make (Integromat), webhooks, workflow builders
-- Full-stack development: Python/FastAPI, React, Next.js, SQLite/Supabase
+- Automation tools: n8n, Make (Integromat), webhooks, Twilio, Resend, workflow builders
+- AI dev tools: Claude Code, MCP (Model Context Protocol), LangSmith
+- Full-stack development: Python/FastAPI, TypeScript, React, Next.js, Astro, Tauri 2/Rust, Kotlin, SQLite/Supabase/PostgreSQL, Redis, Docker, Railway, Vercel, Cloudflare Pages
 - Streaming interfaces (SSE, ReadableStream)
 - Native macOS development — Swift 6, AppKit, the Accessibility API, Core Graphics
 - Systems programming: window management, layout algorithms, config parsing, hotkey handling
