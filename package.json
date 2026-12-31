@@ -10,7 +10,8 @@
     "export:static": "node scripts/export-static.mjs",
     "cf:build": "node scripts/cloudflare.mjs build",
     "cf:dev": "node scripts/cloudflare.mjs dev",
-    "cf:deploy": "node scripts/cloudflare.mjs deploy"
+    "cf:deploy": "node scripts/cloudflare.mjs deploy",
+    "cf:domains": "node scripts/cloudflare.mjs domains"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.30.0",

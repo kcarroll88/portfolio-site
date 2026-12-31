@@ -75,8 +75,11 @@ Going live the first time:
    Check that it imported the Google Workspace MX, SPF and google-site-verification
    records, then at Wix (where the domain's nameservers are today) switch the
    nameservers to the two Cloudflare gives you.
-4. Workers → keenan-portfolio → Settings → Domains & Routes → add `keenancarroll.com`
-   and `www.keenancarroll.com` as custom domains.
+4. `npm run cf:domains` attaches `keenancarroll.com` and `www.keenancarroll.com` to the
+   Worker as custom domains (Cloudflare makes their DNS records; mail records are left alone).
+   A hostname that still has its own A/CNAME record is refused: delete that record in the
+   dashboard (DNS → Records) first, then run it again. Done 31 Dec 2026 for `www`; the
+   apex waits on the old Vercel A record `216.198.79.1` being deleted.
 5. When the domain is on Cloudflare, disconnect the Vercel project so pushes to `main`
    stop deploying there.
 

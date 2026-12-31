@@ -16,13 +16,44 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const [cmd = 'build', ...extra] = process.argv.slice(2);
-if (!['build', 'dev', 'deploy'].includes(cmd)) {
-  console.error('usage: node scripts/cloudflare.mjs build|dev|deploy [wrangler args]');
+if (!['build', 'dev', 'deploy', 'domains'].includes(cmd)) {
+  console.error('usage: node scripts/cloudflare.mjs build|dev|deploy|domains [wrangler args]');
   process.exit(2);
 }
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const work = process.env.KP_CF_WORK || '/tmp/kp-cf-build';
 const run = (c, cwd, env) => execSync(c, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });
+
+//   node scripts/cloudflare.mjs domains  point keenancarroll.com and www at the
+//   Worker (Workers Custom Domains; no build). Uses wrangler's login. Cloudflare
+//   makes the DNS records itself; a hostname that still has its own A/CNAME
+//   (the old Vercel A record on the apex) is refused until that record is
+//   deleted in the dashboard (wrangler's login cannot edit DNS). Mail records
+//   (MX, TXT, DKIM CNAMEs) are never touched.
+if (cmd === 'domains') {
+  const HOSTS = ['keenancarroll.com', 'www.keenancarroll.com'];
+  const token = JSON.parse(execSync('npx wrangler auth token --json', { cwd: '/tmp', encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).token;
+  const api = async (p, init = {}) => {
+    const r = await fetch(`https://api.cloudflare.com/client/v4${p}`, {
+      ...init,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    });
+    return r.json();
+  };
+  const zone = (await api('/zones?name=keenancarroll.com')).result?.[0];
+  if (!zone) throw new Error('keenancarroll.com is not a zone in this Cloudflare account');
+  console.log(`zone ${zone.name}: ${zone.status}, nameservers ${zone.name_servers.join(', ')}`);
+  let failed = 0;
+  for (const hostname of HOSTS) {
+    const res = await api(`/accounts/${zone.account.id}/workers/domains`, {
+      method: 'PUT',
+      body: JSON.stringify({ hostname, service: 'keenan-portfolio', environment: 'production', zone_id: zone.id }),
+    });
+    if (res.success) console.log(`ok   ${hostname} -> keenan-portfolio`);
+    else (failed++, console.log(`FAIL ${hostname}: ${res.errors.map((e) => e.message).join('; ')}`));
+  }
+  process.exit(failed ? 1 : 0);
+}
 
 // 1. Tracked files (working-tree contents) into the scratch dir; keep node_modules
 //    while the lockfile is unchanged.
