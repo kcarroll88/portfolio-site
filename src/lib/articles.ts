@@ -12,6 +12,90 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'ai-setups-for-raleigh-small-businesses',
+    title: 'Four AI setups worth doing first for a Raleigh small business',
+    description:
+      'Most Triangle small businesses lose the same hours every week: missed calls and forms, a buried inbox, quotes nobody chases, and a spreadsheet holding the whole operation together. Here is what AI can take off each one, and what it should never do on its own.',
+    date: '2026-12-31',
+    readMinutes: 5,
+    tag: 'For business owners',
+    body: `
+I'm an AI engineer in Raleigh, and I've started doing contract work for local small businesses. The question I hear first is some version of "what would AI actually do for us?"
+
+For most businesses in the Triangle, the honest answer is not a strategy. It's one of four small jobs that eat hours every week. Here they are, in the order I'd usually look at them.
+
+## 1. Answering calls, forms and website messages
+
+If you run an HVAC company in Cary, a dental office in North Raleigh or a cleaning business in Wake Forest, the work that slips is usually the first contact. A form comes in at 9 pm. A caller leaves a voicemail while you're on a job. By the time you get back to them, they've booked someone else.
+
+An **intake and booking assistant** answers the common questions from your own services, hours and policies, collects the details you always need (address, job type, photos, insurance, preferred times), and either books the slot or hands a tidy summary to a person. New leads land in your calendar or CRM instead of on a sticky note.
+
+What it should not do: promise a price you haven't set, or handle an upset customer. Those go to you.
+
+## 2. Sorting the inbox
+
+Most owners I talk to have one inbox doing five jobs: leads, customers, vendors, invoices and junk. **Inbox triage** sorts each message as it arrives, drafts replies in your voice for you to approve, and flags the handful of things that need you today.
+
+You still press send. The difference is that you start the day with a short list instead of 200 unread messages.
+
+## 3. Quotes, invoices and follow-ups
+
+The paperwork after the work is where money quietly leaks: estimates that take a day to write, invoices nobody chases, happy customers nobody asks for a review.
+
+AI is good at drafting a quote from your price sheet and job notes, sending polite reminders for unpaid invoices and unanswered quotes, and asking for a review at the right moment. You set the rules once; it follows them every time.
+
+## 4. The spreadsheet that runs the business
+
+Almost every small business has one: the sheet with the jobs, the schedule or the inventory that only one person really understands. A **small internal tool** turns it into something the whole team can use: a job tracker, a checklist, a simple dashboard, or an assistant that answers staff questions from your own handbook.
+
+It's built around how your team already works, so there is no new system to learn.
+
+## Where to start
+
+Pick the one that costs you the most hours or the most missed customers. Do that one well, run it on real work until it gets it right, and only then think about the next. I wrote up [what a done-for-you setup looks like](/articles/what-a-done-for-you-ai-setup-looks-like/) from first call to handover.
+
+If you're in Raleigh, Cary, Durham, Apex or nearby and one of these sounds like your week, [see the Raleigh setups](/raleigh/) or book a free 30-minute call. Video or coffee, your pick.
+`,
+  },
+  {
+    slug: 'what-a-done-for-you-ai-setup-looks-like',
+    title: 'What a done-for-you AI setup looks like, from first call to handover',
+    description:
+      'A plain walk-through of how I set up AI for a small business: one job, a fixed scope and price agreed up front, built on the tools you already use, tested on real work, and handed over with a guide.',
+    date: '2026-12-31',
+    readMinutes: 4,
+    tag: 'How I work',
+    body: `
+"Done-for-you" means you don't learn AI, shop for tools or manage a project. You tell me which job eats your week, and I set up AI to handle it. Here is exactly how that goes.
+
+## 1. A 30-minute call (or coffee)
+
+We talk about how your week actually runs: where the calls and forms come in, what lives in the inbox, which spreadsheet holds everything together. If you're in the Triangle, we can do this over coffee.
+
+I'll tell you honestly whether AI is a good fit. Sometimes the right answer is a simpler fix, or nothing at all, and you'll hear that too. You leave with at least one idea you can use either way.
+
+## 2. One job, written down
+
+If there's a fit, we pick **one** job with a clear finish line, for example "every website form gets a reply within five minutes and the booked ones land in the calendar." I write the scope, what it will and won't do, and a fixed price. Nothing starts until you agree to it in writing.
+
+## 3. I build it on your tools
+
+I connect it to the email, calendar, CRM, booking and spreadsheet tools you already pay for. If one small extra service is needed, you'll know what it is and what it costs before we start.
+
+Then it runs on your real work, next to you, until it gets it right. You decide what it can handle on its own and what comes to you first. Anything that touches money, a promise or an upset customer goes to a person.
+
+## 4. You own it
+
+Your team gets a short walkthrough and a plain-English guide: what it does, how to change it, and what to do if something looks wrong. You can reach me directly. If you want ongoing help after that, we agree it separately; it's never required.
+
+## Why one job first
+
+Small, finished projects build trust faster than big plans. Once the first setup is quietly doing its job, the next one is easier to pick, because you've seen what it's like.
+
+Curious which job would come first for you? Read [four setups worth doing first](/articles/ai-setups-for-raleigh-small-businesses/), or [see the Raleigh setups](/raleigh/) and book a free call.
+`,
+  },
+  {
     slug: 'hiring-an-ai-contractor',
     title: 'Hiring an AI contractor: how one engineer covers a small team’s work',
     description:

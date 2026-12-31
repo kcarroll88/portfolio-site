@@ -26,7 +26,7 @@ export default function Hero() {
           <div>
             <motion.div {...rise(0.15)} className="pill mb-8">
               <span className="live-dot w-1.5 h-1.5 rounded-full animate-pulse" />
-              Open for contract work · Raleigh &amp; remote
+              Taking on Raleigh small businesses · contract &amp; remote
             </motion.div>
 
             <motion.h1
@@ -45,9 +45,9 @@ export default function Hero() {
               style={{ fontFamily: 'var(--font-body)', color: 'var(--cream-muted)' }}
             >
               I&apos;m <span style={{ color: 'var(--cream)' }}>Keenan Carroll</span>, an AI engineer who
-              works with a team of AI agents. Companies hire me on contract to build AI agents,
-              assistants and automations, and small businesses hire me to find where AI saves real
-              hours and put it to work.
+              works with a team of AI agents. Raleigh and Triangle small businesses hire me to set up AI
+              that answers, books, sorts and follows up for them, and companies hire me on contract to
+              build AI agents, assistants and automations.
             </motion.p>
 
             <motion.div {...rise(0.6)} className="flex flex-wrap gap-4 mb-14">

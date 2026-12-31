@@ -1,9 +1,9 @@
 // One place for the facts every page shares.
 export const SITE_URL = 'https://keenancarroll.com';
 export const SITE_NAME = 'Keenan Carroll';
-export const SITE_TITLE = 'Keenan Carroll — AI Engineer & AI Contractor for Hire';
+export const SITE_TITLE = 'Keenan Carroll — AI Engineer & AI Contractor in Raleigh, NC';
 export const SITE_DESCRIPTION =
-  'Keenan Carroll is an AI engineer, contractor and consultant in Raleigh, NC, available remotely. One engineer working with a team of AI agents: companies hire him on contract to build AI agents, RAG assistants and automations, and small businesses hire him to find where AI pays off and build it.';
+  'Keenan Carroll is an AI engineer, contractor and consultant in Raleigh, NC, available remotely. One engineer working with a team of AI agents: Raleigh and Triangle small businesses hire him for done-for-you AI setups (intake and booking assistants, inbox triage, follow-ups, small internal tools), and companies hire him on contract to build AI agents, RAG assistants and automations.';
 
 export const EMAIL = 'hello@keenancarroll.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/keenanacarroll/';
@@ -44,6 +44,7 @@ export const HIRE_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(HIRE_SUBJ
 export const HIRE_LABEL = 'Hire me on contract';
 
 export const NAV_LINKS = [
+  { href: '/raleigh/', label: 'Raleigh' },
   { href: '/#hire', label: 'Hire me' },
   { href: '/#services', label: 'Services' },
   { href: '/#process', label: 'How it works' },

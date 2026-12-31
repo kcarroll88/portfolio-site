@@ -23,7 +23,7 @@ export default function ArticlesIndex() {
   return (
     <>
       <Navigation />
-      <main className="relative pt-36 pb-20">
+      <main className="relative overflow-x-clip pt-36 pb-20">
         <div className="hero-glow" aria-hidden />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
           <p className="eyebrow mb-4">Articles</p>

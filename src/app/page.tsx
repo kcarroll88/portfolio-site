@@ -1,5 +1,6 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
+import Raleigh from '@/components/Raleigh';
 import Hire from '@/components/Hire';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
@@ -24,7 +25,7 @@ const jsonLd = {
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       email: EMAIL,
-      areaServed: ['Raleigh, NC', 'United States'],
+      areaServed: ['Raleigh, NC', 'Cary, NC', 'Durham, NC', 'Apex, NC', 'Wake Forest, NC', 'Chapel Hill, NC', 'United States'],
       address: { '@type': 'PostalAddress', addressLocality: 'Raleigh', addressRegion: 'NC', addressCountry: 'US' },
       founder: { '@id': `${SITE_URL}/#person` },
       knowsAbout: ['AI engineering', 'AI contracting', 'AI consulting', 'Workflow automation', 'AI agents', 'Retrieval-augmented generation', 'AI training for teams'],
@@ -35,6 +36,7 @@ const jsonLd = {
           'Contract AI Engineer (embedded)',
           'Fixed-scope AI build',
           'Fractional AI lead',
+          'Done-for-you AI setup for Raleigh small businesses',
           'AI Opportunity Audit',
           'Workflow Automation',
           'Custom AI Agents & Assistants',
@@ -72,6 +74,7 @@ export default function Home() {
       <div id="scroll-root">
         <main className="relative">
           <Hero />
+          <Raleigh />
           <Hire />
           <Services />
           <Process />

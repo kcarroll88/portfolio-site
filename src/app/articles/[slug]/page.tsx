@@ -55,7 +55,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <Navigation />
-      <main className="relative pt-36 pb-12">
+      <main className="relative overflow-x-clip pt-36 pb-12">
         <div className="hero-glow" aria-hidden />
         <article className="max-w-3xl mx-auto px-6 relative">
           <a href="/articles/" className="text-link text-sm">

@@ -4,6 +4,10 @@ export const FAQ = [
     a: "Yes. Companies can bring me on as a contract AI engineer, part-time or full-time, for a fixed-scope build, or as a fractional AI lead for a few hours a week. I work remotely from Raleigh, NC. Send me the job post or project brief and I'll reply with how I'd approach it.",
   },
   {
+    q: 'Do you work with small businesses in Raleigh?',
+    a: "Yes, that's a focus. I'm based in Raleigh and do contract work for small businesses across the Triangle: Raleigh, Cary, Durham, Apex, Wake Forest and nearby. Most start with one done-for-you setup, like an intake and booking assistant or inbox triage, with a fixed price agreed before I start. The details are at keenancarroll.com/raleigh/.",
+  },
+  {
     q: 'How can one contractor do the work of a team?',
     a: "I work with a team of AI agents, each owning one area: code, research, writing, planning. They work in parallel; I set direction, review every result and decide what ships. It's the same setup I use to run my own company, and the same one I can set up for your team.",
   },

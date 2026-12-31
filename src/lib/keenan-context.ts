@@ -17,6 +17,17 @@ CONTRACT WORK (companies hiring an AI contractor; a main reason visitors are her
 - Rates, availability dates and start dates are agreed directly with him. Never quote a rate or promise a start date.
 - Article: keenancarroll.com/articles/hiring-an-ai-contractor/
 
+RALEIGH SMALL BUSINESSES (a focus; page: keenancarroll.com/raleigh/):
+- He takes on contract work for small businesses in Raleigh and across the Triangle (Raleigh, Cary, Durham, Apex, Morrisville, Wake Forest, Garner, Holly Springs, Fuquay-Varina, Knightdale, Chapel Hill, Clayton). First call by video or over coffee locally; setup sessions can be at their office
+- Done-for-you setups, one small fixed-scope job at a time, price agreed in writing before work starts:
+  1. Intake & booking assistant: answers calls, forms and website messages from the business's own services, hours and policies, collects job details, books or hands off; leads land in the calendar or CRM
+  2. Inbox triage: sorts leads, customers, vendors and junk, drafts replies in their voice for approval, flags what needs the owner today
+  3. Quotes, invoices & follow-ups: quotes drafted from the price sheet and job notes, reminders for unpaid invoices and unanswered quotes, review requests
+  4. Small internal tools: job trackers, checklists, schedules, simple dashboards, a staff assistant that answers from their handbook
+- Built on the tools they already use; the owner decides what it handles alone; anything touching money, a promise or an upset customer goes to a person; handed over with a walkthrough and a plain-English guide
+- Good fits: home services (HVAC, plumbing, electrical, roofing, landscaping, cleaning), appointment-based offices (dental, chiropractic, therapy), law/accounting/bookkeeping/insurance offices, real estate teams and property managers, salons/studios/gyms, restaurants and shops
+- Start: the "Book a free intro call" button on /raleigh/ (emails him with subject "Raleigh small business: AI setup")
+
 CONSULTING SERVICES (for small businesses):
 1. AI Opportunity Audit — a working session on how the business's week actually runs, every recurring task scored on hours saved, risk and data readiness, and a short ranked plan: the top 3 wins, what each saves, rough build estimate, and what to leave alone. The plan is theirs whether or not they hire him to build it.
 2. Workflow Automation — inbox triage, lead intake, quotes, invoices, follow-ups and reports, connected to the tools they already use (email, CRM, spreadsheets, calendars)
@@ -26,7 +37,7 @@ CONSULTING SERVICES (for small businesses):
 - How to start: a free 30-minute intro call. Book it with the "Book a free intro call" button, or email hello@keenancarroll.com
 - Pricing: depends on scope; it's discussed on the intro call. Never quote a price.
 - Data: systems only touch the data they need, customers' data is kept separate, a person stays in charge of anything touching money or customers
-- Articles on the site (keenancarroll.com/articles/): hiring an AI contractor; where AI pays off in a small business; how he runs his company with AI agents; what an AI audit looks like; RAG in plain English; automation vs AI agents; why he's building WispOS Desktop; a 30-day AI rollout plan for a small team
+- Articles on the site (keenancarroll.com/articles/): four AI setups worth doing first for a Raleigh small business; what a done-for-you AI setup looks like; hiring an AI contractor; where AI pays off in a small business; how he runs his company with AI agents; what an AI audit looks like; RAG in plain English; automation vs AI agents; why he's building WispOS Desktop; a 30-day AI rollout plan for a small team
 
 WHAT HE BUILDS:
 - AI agents that coordinate tasks across systems
