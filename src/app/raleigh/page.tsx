@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SetupCards from '@/components/SetupCards';
+import IntakeDemo from '@/components/IntakeDemo';
+import WorkProof from '@/components/WorkProof';
 import ArticleCard from '@/components/ArticleCard';
 import { ARTICLES } from '@/lib/articles';
 import { EMAIL, SITE_URL } from '@/lib/site';
-import { LOCAL_FAQ, LOCAL_FITS, LOCAL_HREF, LOCAL_LABEL, LOCAL_STEPS, LOCAL_TOWNS } from '@/lib/raleigh';
+import { LOCAL_FAQ, LOCAL_FITS, LOCAL_HREF, LOCAL_LABEL, LOCAL_STEPS, LOCAL_TOWNS, SETUPS } from '@/lib/raleigh';
 
 const TITLE = 'AI Setup for Raleigh Small Businesses';
 const DESCRIPTION =
@@ -54,9 +56,14 @@ const jsonLd = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Done-for-you AI setups',
-        itemListElement: ['Intake & booking assistant', 'Inbox triage', 'Quotes, invoices & follow-ups', 'Small internal tools'].map((name) => ({
+        itemListElement: SETUPS.map((s) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name, areaServed: 'Raleigh–Durham–Cary, NC' },
+          itemOffered: { '@type': 'Service', name: s.title, areaServed: 'Raleigh–Durham–Cary, NC' },
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            minPrice: Number(s.price.replace(/[^0-9]/g, '')),
+            priceCurrency: 'USD',
+          },
         })),
       },
     },
@@ -91,7 +98,7 @@ export default function RaleighPage() {
             I&apos;m <span style={{ color: 'var(--cream)' }}>Keenan Carroll</span>, an AI engineer in Raleigh.
             I do contract work for local small businesses: pick the job that eats your week, like answering
             calls and forms, sorting the inbox or chasing quotes, and I set up AI to handle it. You keep
-            your tools, your team stays in charge, and you get a fixed price before I start.
+            your tools, your team stays in charge, and setups start at $1,000, with a fixed price agreed before I start.
           </p>
           <div className="flex flex-wrap gap-4 mb-24">
             <a href={LOCAL_HREF} className="btn-solid btn-lg">
@@ -113,6 +120,16 @@ export default function RaleighPage() {
               that costs them the most hours or the most missed customers.
             </p>
             <SetupCards />
+          </section>
+
+          {/* Demo */}
+          <section id="demo" className="mb-28 scroll-mt-24">
+            <IntakeDemo />
+          </section>
+
+          {/* Proof */}
+          <section id="proof" className="mb-28 scroll-mt-24">
+            <WorkProof />
           </section>
 
           {/* Who it's for */}

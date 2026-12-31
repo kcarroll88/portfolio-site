@@ -5,7 +5,7 @@ export const FAQ = [
   },
   {
     q: 'Do you work with small businesses in Raleigh?',
-    a: "Yes, that's a focus. I'm based in Raleigh and do contract work for small businesses across the Triangle: Raleigh, Cary, Durham, Apex, Wake Forest and nearby. Most start with one done-for-you setup, like an intake and booking assistant or inbox triage, with a fixed price agreed before I start. The details are at keenancarroll.com/raleigh/.",
+    a: "Yes, that's a focus. I'm based in Raleigh and do contract work for small businesses across the Triangle: Raleigh, Cary, Durham, Apex, Wake Forest and nearby. Most start with one done-for-you setup, like an intake and booking assistant or inbox triage, starting at $1,000, with a fixed price agreed before I start. The details are at keenancarroll.com/raleigh/.",
   },
   {
     q: 'How can one contractor do the work of a team?',

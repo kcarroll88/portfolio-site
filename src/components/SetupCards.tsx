@@ -1,8 +1,9 @@
-import { SETUPS } from '@/lib/raleigh';
+import { PRICE_FOOTNOTE, SETUPS } from '@/lib/raleigh';
 
 // The four done-for-you setups, shared by the home-page Raleigh section and /raleigh/.
 export default function SetupCards() {
   return (
+    <>
     <div className="grid md:grid-cols-2 gap-6">
       {SETUPS.map((s, i) => (
         <article key={s.title} className="card p-8 flex flex-col" data-reveal>
@@ -25,8 +26,20 @@ export default function SetupCards() {
               </li>
             ))}
           </ul>
+          <p className="mt-7 pt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1" style={{ borderTop: '1px solid var(--glass-border)' }}>
+            <span className="text-xl font-bold" style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}>
+              {s.price}
+            </span>
+            <span className="text-xs" style={{ color: 'var(--cream-dim)', fontFamily: 'var(--font-body)' }}>
+              {s.priceNote}
+            </span>
+          </p>
         </article>
       ))}
     </div>
+    <p className="mt-5 text-xs leading-relaxed max-w-3xl" style={{ color: 'var(--cream-dim)', fontFamily: 'var(--font-body)' }}>
+      {PRICE_FOOTNOTE}
+    </p>
+    </>
   );
 }

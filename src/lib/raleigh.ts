@@ -1,6 +1,7 @@
 // Raleigh small-business offer: one place for the copy the /raleigh/ page, the
 // home-page Raleigh section and the chat context share. Facts only: no invented
-// clients, results or prices (prices are agreed on the intro call).
+// clients or results. Starting prices are HQ's pick from Raleigh/US benchmarks
+// (31 Dec 2026, Research/raleigh-small-business-clients); the owner changes them here.
 import { EMAIL } from './site';
 
 export const LOCAL_TOWNS = [
@@ -22,6 +23,8 @@ export const LOCAL_TOWNS = [
 export const SETUPS = [
   {
     title: 'Intake & booking assistant',
+    price: 'From $1,500',
+    priceNote: 'setup, plus from $150/month for the texting number, AI usage and care',
     lead: 'Every call, form and website message answered and booked, even after hours.',
     points: [
       'Answers common questions from your own services, hours and policies',
@@ -31,6 +34,8 @@ export const SETUPS = [
   },
   {
     title: 'Inbox triage',
+    price: 'From $1,000',
+    priceNote: 'one-time setup',
     lead: 'Your inbox sorted and drafted before you open it.',
     points: [
       'Sorts leads, customers, vendors and junk as mail arrives',
@@ -40,6 +45,8 @@ export const SETUPS = [
   },
   {
     title: 'Quotes, invoices & follow-ups',
+    price: 'From $1,500',
+    priceNote: 'one-time setup',
     lead: 'The paperwork after the job, done from what you already have.',
     points: [
       'Quotes and estimates drafted from your price sheet and job notes',
@@ -49,6 +56,8 @@ export const SETUPS = [
   },
   {
     title: 'Small internal tools',
+    price: 'From $1,000',
+    priceNote: 'one-time setup',
     lead: 'The spreadsheet that runs your business, turned into a tool that works.',
     points: [
       'Job trackers, checklists, schedules and simple dashboards',
@@ -87,6 +96,35 @@ export const LOCAL_STEPS = [
   },
 ];
 
+// One line under the setup cards, so the numbers read as starting points.
+export const PRICE_FOOTNOTE =
+  'Starting prices. Your exact price is fixed in writing after the free intro call, before I start. Optional monthly care for any setup from $150/month; never required.';
+
+// Proof from the day job, described generally on purpose: no employer, client,
+// product or internal details (owner, 31 Dec: "describe generally but not specifics").
+export const WORK_PROOF = [
+  {
+    title: 'An AI reviewer for a whole content library',
+    body: 'Built an AI pipeline that reads every course in a library of hundreds of customer-facing training courses, scores each one against a quality checklist, keeps a running health score, and writes specific findings for the people who fix them. A person reviews every finding.',
+    local: 'For you: the same idea checks your website, price sheet, SOPs or job notes and tells you what is out of date.',
+  },
+  {
+    title: 'Triage rules for the hardest support cases',
+    body: 'As a team lead for the final tier of support at a large software company, I wrote the triage and escalation rules that decided what went where, so the most serious customer problems reached the right person fast and stopped bouncing back.',
+    local: 'For you: the rules your intake assistant follows, what it answers, what it books, and what comes straight to you.',
+  },
+  {
+    title: 'Onboarding that cut months off ramp-up',
+    body: 'Replaced read-the-docs onboarding with hands-on training built from real support cases, plus lab environments and new internal guides. New hires got productive months sooner.',
+    local: 'For you: every setup ships with a short walkthrough and a plain-English guide your team actually uses.',
+  },
+  {
+    title: 'Internal tools that sped up a whole team',
+    body: 'Built internal tooling and knowledge-base content that helped a large support organization resolve customer issues faster, while handling one of the highest ticket loads on the team.',
+    local: 'For you: the spreadsheet that runs your business, turned into a small tool that fits how you already work.',
+  },
+];
+
 export const LOCAL_FAQ = [
   {
     q: 'Do you work with small businesses in Raleigh in person?',
@@ -98,7 +136,7 @@ export const LOCAL_FAQ = [
   },
   {
     q: 'How much does it cost?',
-    a: 'It depends on the job, so the price is agreed in writing on or after the free intro call, before any work starts. A single setup is a small, fixed-scope project, not a long contract.',
+    a: 'Setups start at $1,000 (inbox triage, small internal tools) and $1,500 (intake and booking assistant, quotes and follow-ups). The intake assistant also has a running cost from $150 a month for its texting number, AI usage and care. The exact price is fixed in writing after the free intro call, before any work starts, and a single setup is a small project, not a long contract.',
   },
   {
     q: 'Do I need new software?',
@@ -127,5 +165,5 @@ const LOCAL_BODY = [
 ].join('\n');
 
 // Raleigh-page action. Same mailbox, its own subject line, so local leads are easy to spot.
-export const LOCAL_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(LOCAL_SUBJECT)}&body=${encodeURIComponent(LOCAL_BODY)}`;
+export const LOCAL_HREF = process.env.NEXT_PUBLIC_BOOK_URL || `mailto:${EMAIL}?subject=${encodeURIComponent(LOCAL_SUBJECT)}&body=${encodeURIComponent(LOCAL_BODY)}`;
 export const LOCAL_LABEL = 'Book a free intro call';

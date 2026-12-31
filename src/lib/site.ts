@@ -23,7 +23,7 @@ const BOOK_BODY = [
 
 // The main "start a conversation" action. Mail for now; swap in a booking link
 // (Calendly, Cal.com) here and every button on the site follows.
-export const BOOK_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(BOOK_SUBJECT)}&body=${encodeURIComponent(BOOK_BODY)}`;
+export const BOOK_HREF = process.env.NEXT_PUBLIC_BOOK_URL || `mailto:${EMAIL}?subject=${encodeURIComponent(BOOK_SUBJECT)}&body=${encodeURIComponent(BOOK_BODY)}`;
 export const BOOK_LABEL = 'Book a free intro call';
 
 const HIRE_SUBJECT = 'Contract work: AI engineer';

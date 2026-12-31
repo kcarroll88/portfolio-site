@@ -666,3 +666,8 @@ html.fx [data-reveal].in { opacity: 1; transform: none; filter: none; }
 
 /* Squished windows: button labels never break onto two lines. */
 .btn-solid, .btn-ghost { white-space: nowrap; }
+
+/* Intake demo: each text pops in */
+@keyframes demo-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.demo-pop { animation: demo-pop 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .demo-pop { animation: none; } }

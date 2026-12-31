@@ -23,7 +23,7 @@ export default function ChatInterface() {
 
   // Typing effect for greeting
   useEffect(() => {
-    const fullGreeting = "Hi — I'm Keenan's AI. Ask me how AI could help your business, or anything about his work.";
+    const fullGreeting = "Hi — I'm Keenan's AI. Ask how AI could help your business, or have me book your free intro call.";
     let i = 0;
     const timer = setInterval(() => {
       if (i <= fullGreeting.length) {
@@ -91,7 +91,7 @@ export default function ChatInterface() {
     }
   };
 
-  const isTypingGreeting = greeting.length < 80;
+  const isTypingGreeting = greeting.length < 85;
 
   return (
     <div
