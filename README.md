@@ -49,4 +49,34 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deployment
 
-Deployed on [Vercel](https://vercel.com). Add `ANTHROPIC_API_KEY` under **Settings → Environment Variables** in your Vercel project.
+### Hosting on Cloudflare (free plan)
+
+The site can run on Cloudflare Workers' free plan instead of Vercel. Every page is a
+static file (free, unlimited); only the chat, `POST /api/chat/`, runs as a small Worker
+(`cloudflare/worker.ts`, about 40 KB, free up to 100,000 requests a day). The Worker and
+the Next.js route share one chat handler, `src/lib/chat.ts`. Config: `wrangler.jsonc`.
+
+```bash
+npm run cf:build    # static pages into /tmp/kp-cf-build/out
+npm run cf:dev      # build, then wrangler dev on http://localhost:8787 (chat keys from .env.local)
+npm run cf:deploy   # build, then wrangler deploy: this goes LIVE
+```
+
+Going live the first time:
+
+1. Secrets, once: `npx wrangler secret put ANTHROPIC_API_KEY` (and `CAL_API_KEY`,
+   `CAL_EVENT_TYPE_ID` for real calendar booking). `NEXT_PUBLIC_BOOK_URL` is read from
+   `.env.local` at build time.
+2. `npm run cf:deploy`. The site is then live at `keenan-portfolio.<account>.workers.dev`; check it there.
+3. Domain: in the Cloudflare dashboard, Add a domain → `keenancarroll.com` (Free plan).
+   Check that it imported the Google Workspace MX, SPF and google-site-verification
+   records, then at Wix (where the domain's nameservers are today) switch the
+   nameservers to the two Cloudflare gives you.
+4. Workers → keenan-portfolio → Settings → Domains & Routes → add `keenancarroll.com`
+   and `www.keenancarroll.com` as custom domains.
+5. When the domain is on Cloudflare, disconnect the Vercel project so pushes to `main`
+   stop deploying there.
+
+### Vercel (the old host)
+
+Still works unchanged: pushes to `main` deploy there. Add `ANTHROPIC_API_KEY` under **Settings → Environment Variables** in the Vercel project.

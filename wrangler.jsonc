@@ -1,0 +1,24 @@
+// Cloudflare Workers config for keenancarroll.com. Build and run with
+// `npm run cf:build`, `npm run cf:dev`, `npm run cf:deploy` (scripts/cloudflare.mjs).
+// Secrets live in Cloudflare, not here: `npx wrangler secret put ANTHROPIC_API_KEY`
+// (and CAL_API_KEY, CAL_EVENT_TYPE_ID for real calendar booking).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keenan-portfolio",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2025-09-01",
+  // nodejs_compat also fills process.env from the vars and secrets below.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Plain settings (not secrets). CHAT_MODEL overrides the chat model.
+  // NEXT_PUBLIC_BOOK_URL is NOT set here: it is baked into the pages at build
+  // time from the NEXT_PUBLIC_* lines of .env.local (see scripts/cloudflare.mjs).
+  "vars": {},
+  "observability": { "enabled": true }
+}
