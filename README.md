@@ -67,8 +67,11 @@ Going live the first time:
 1. Secrets, once: `npx wrangler secret put ANTHROPIC_API_KEY` (and `CAL_API_KEY`,
    `CAL_EVENT_TYPE_ID` for real calendar booking). `NEXT_PUBLIC_BOOK_URL` is read from
    `.env.local` at build time.
-2. `npm run cf:deploy`. The site is then live at `keenan-portfolio.<account>.workers.dev`; check it there.
-3. Domain: in the Cloudflare dashboard, Add a domain → `keenancarroll.com` (Free plan).
+2. `npm run cf:deploy`. The site is then live at `keenan-portfolio.<account>.workers.dev`
+   (first deployed 31 Dec 2026: https://keenan-portfolio.long-sun-fe66.workers.dev); check it there.
+   In a worktree, put the `NEXT_PUBLIC_*` lines in its own `.env.local` first, or the Book
+   buttons won't get the Cal.com link.
+3. Domain (the dashboard, logged in: wrangler's login can't create zones or DNS records): Add a domain → `keenancarroll.com` (Free plan).
    Check that it imported the Google Workspace MX, SPF and google-site-verification
    records, then at Wix (where the domain's nameservers are today) switch the
    nameservers to the two Cloudflare gives you.
