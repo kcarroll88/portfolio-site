@@ -439,7 +439,7 @@ So when I help a client, I'm not working from a slide deck. I'm bringing pattern
 
 ## Follow along
 
-Desktop is coming soon to Mac and Windows. You can see it at [wisp-os.com](https://wisp-os.com/). And if you'd like the same thinking applied to your business, [let's talk](/#contact).
+Desktop is live as a free open-beta download for Mac and Windows at [wisp-os.com](https://wisp-os.com/). And if you'd like the same thinking applied to your business, [let's talk](/#contact).
 `,
   },
   {

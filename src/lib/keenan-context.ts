@@ -75,7 +75,7 @@ PROJECTS:
    - Comes with its own apps: Mail, Calendar, Messages, Notes, Reminders, Recipes, Calculator, Clock, Weather, News and Wisp Photos; runs the same on iPad and Android tablets
    - Grew out of the original WispOS (below)
    - Built with: Tauri 2, Rust, JavaScript, Swift, Kotlin, Claude Code; the site is Astro on Cloudflare Pages
-   - Status: Coming soon to Mac and Windows (not downloadable yet)
+   - Status: Live, a free open-beta download for Mac and Windows (wisp-os.com/early-access/)
 
 2. WispOS, the original (download: wisp-os.com/early-access/#original)
    - What: Active AI for your computer. An agent, Wisper, over whatever app you're in: you ask once, she hands the work to the agent that owns that project, keeps it moving in the background, and comes back to you when it's done or needs your call

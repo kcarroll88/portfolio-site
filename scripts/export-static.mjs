@@ -68,6 +68,8 @@ for (const file of walk(out)) {
     const dir = p && !p.endsWith('/') ? `${p}/` : p;
     return `href="${dir}index.html${rest}"`;
   });
+  // Root-absolute media (the featured card's film and poster) resolve from out/ too.
+  html = html.replace(/\b(src|poster)="\/(?!\/|_next\/)/g, '$1="');
   if (up) html = html.replace('<head>', `<head><base href="${up}">`);
   fs.writeFileSync(file, html);
 }

@@ -27,7 +27,7 @@ const PROJECTS: Project[] = [
     stack: ['Tauri 2', 'Rust', 'JavaScript', 'Swift', 'Kotlin', 'Claude Code', 'Astro', 'Cloudflare Pages'],
     link: 'https://wisp-os.com/',
     linkLabel: 'wisp-os.com',
-    status: 'coming-soon',
+    status: 'live',
     featured: true,
   },
   {
@@ -106,7 +106,7 @@ function FeaturedProject({ project }: { project: Project }) {
     <div>
       <div className="card featured-card edge-light rounded-2xl p-8 lg:p-12 relative overflow-hidden">
         <span className="edge-ring" aria-hidden="true" />
-        <div className="grid lg:grid-cols-[1fr_minmax(0,440px)] gap-10 lg:gap-14 items-center relative z-10">
+        <div className="grid lg:grid-cols-[1fr_minmax(0,520px)] gap-10 lg:gap-14 items-center relative z-10">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <span className="eyebrow">Pinned · Featured project</span>
