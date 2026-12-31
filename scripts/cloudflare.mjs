@@ -3,7 +3,7 @@
 //
 //   node scripts/cloudflare.mjs build    static pages into /tmp/kp-cf-build/out
 //   node scripts/cloudflare.mjs dev      build, then `wrangler dev` on http://localhost:8787
-//   node scripts/cloudflare.mjs deploy   build, then `wrangler deploy` (goes LIVE)
+//   node scripts/cloudflare.mjs deploy   build, then `wrangler deploy` (goes LIVE; uploads STATS_TOKEN)
 //
 // Like export-static.mjs, the build runs in a scratch copy under /tmp: ~/Documents
 // is iCloud-synced and builds there hit random EPERM errors. The copy drops
@@ -12,6 +12,7 @@
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -91,4 +92,22 @@ if (cmd === 'dev' && fs.existsSync(envLocal)) {
   const vars = fs.readFileSync(envLocal, 'utf8').split('\n').filter((l) => keep.test(l));
   fs.writeFileSync(path.join(work, '.dev.vars'), vars.join('\n') + '\n', { mode: 0o600 });
 }
-if (cmd !== 'build') run(`npx wrangler ${cmd} ${extra.join(' ')}`, work);
+// 5. The visitor numbers' read key (scripts/stats.mjs --init): dev gets it in
+//    .dev.vars, deploy uploads it as the STATS_TOKEN secret with the new version.
+const statsCfg = process.env.KP_STATS_CONFIG || path.join(os.homedir(), '.config/keenancarroll/stats.json');
+const statsToken = fs.existsSync(statsCfg) ? JSON.parse(fs.readFileSync(statsCfg, 'utf8')).token : null;
+if (cmd === 'dev' && statsToken) fs.appendFileSync(path.join(work, '.dev.vars'), `STATS_TOKEN=${statsToken}\n`, { mode: 0o600 });
+let secretsArg = '';
+if (cmd === 'deploy') {
+  if (!statsToken) console.log('No visitor-numbers read key (npm run stats -- --init): GET /api/stats/ will answer 401.');
+  else {
+    const file = path.join(work, '.stats-secret.json');
+    fs.writeFileSync(file, JSON.stringify({ STATS_TOKEN: statsToken }), { mode: 0o600 });
+    secretsArg = `--secrets-file ${file}`;
+  }
+}
+try {
+  if (cmd !== 'build') run(`npx wrangler ${cmd} ${secretsArg} ${extra.join(' ')}`, work);
+} finally {
+  fs.rmSync(path.join(work, '.stats-secret.json'), { force: true });
+}

@@ -83,6 +83,28 @@ Going live the first time:
 5. When the domain is on Cloudflare, disconnect the Vercel project so pushes to `main`
    stop deploying there.
 
+### Visitor numbers
+
+The site counts its own visitors. There are no cookies, nothing is stored in the browser and
+no third party is involved. Every page view and every click on the buttons that matter (Book a
+call, Hire me, the Raleigh button, email, LinkedIn, GitHub, a chat started) sends a small beacon
+to the Worker (`src/components/Analytics.tsx`, `src/lib/stats.ts`). The Worker keeps daily counts
+in one SQLite Durable Object (`cloudflare/stats.ts`, free plan): unique visitors, page views per
+page, clicks per button, and new visitors by country and referring site. Days are Raleigh days.
+A visitor is a one-way hash of the IP, the browser and a salt that is dropped after two days, so
+nobody can be followed from one day to the next. Bots and headless browsers are not counted.
+Pages served from Vercel send their beacons to the Worker too, so one place has every number.
+
+```bash
+npm run stats -- --init     # once: makes the read key, ~/.config/keenancarroll/stats.json (mode 600)
+npm run cf:deploy           # uploads that key as the STATS_TOKEN secret with the new version
+npm run stats               # the last 14 days as a table; --days 30, --json
+curl -H "Authorization: Bearer <token>" https://keenan-portfolio.long-sun-fe66.workers.dev/api/stats/?days=14
+```
+
+HQ's Morning Review reads the same JSON (wisp-store `tools/morning-numbers.mjs`, tile
+"Contract work · keenancarroll.com · Site visitors").
+
 ### Vercel (the old host)
 
 Still works unchanged: pushes to `main` deploy there. Add `ANTHROPIC_API_KEY` under **Settings → Environment Variables** in the Vercel project.

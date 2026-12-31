@@ -20,5 +20,10 @@
   // NEXT_PUBLIC_BOOK_URL is NOT set here: it is baked into the pages at build
   // time from the NEXT_PUBLIC_* lines of .env.local (see scripts/cloudflare.mjs).
   "vars": {},
+  // Visitor numbers (cloudflare/stats.ts): one SQLite-backed Durable Object,
+  // free plan. STATS_TOKEN (a secret) guards GET /api/stats/; cf:deploy uploads it
+  // from ~/.config/keenancarroll/stats.json (npm run stats -- --init makes that file).
+  "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }],
   "observability": { "enabled": true }
 }

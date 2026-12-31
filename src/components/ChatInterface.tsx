@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SUGGESTED_QUESTIONS } from '@/lib/keenan-context';
+import { track } from '@/components/Analytics';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -44,6 +45,7 @@ export default function ChatInterface() {
   const sendMessage = async (content: string) => {
     if (!content.trim() || isLoading) return;
     setShowSuggestions(false);
+    if (!messages.length) track('chat');
 
     const userMsg: Message = { role: 'user', content };
     const updated = [...messages, userMsg];

@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Effects from '@/components/Effects';
 import Backdrop from '@/components/Backdrop';
+import Analytics from '@/components/Analytics';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
@@ -73,6 +74,7 @@ export default function RootLayout({
         <Effects />
         <Backdrop />
         {children}
+        <Analytics />
       </body>
     </html>
   );
