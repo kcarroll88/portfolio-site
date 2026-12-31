@@ -62,7 +62,7 @@ const PROJECTS: Project[] = [
     name: 'Meridian Platform',
     tagline: 'Multi-Tenant RAG API',
     description:
-      'A production-grade multi-tenant RAG API where each tenant gets isolated document storage, per-tenant rate limiting via Redis sliding window, and full usage tracking with trace IDs. JWT admin auth, hashed API keys for tenants, per-tenant ChromaDB collection namespaces, and LangSmith observability. Load tested to 166 RPS at 0% error rate with infrastructure overhead under 50ms.',
+      'A multi-tenant RAG API where each tenant gets isolated document storage, per-tenant rate limiting via Redis sliding window, and full usage tracking with trace IDs. JWT admin auth, hashed API keys for tenants, per-tenant ChromaDB collection namespaces, and LangSmith observability. Load tested at 166 RPS with 0% errors and infrastructure overhead under 50ms.',
     stack: ['FastAPI', 'PostgreSQL', 'Redis', 'ChromaDB', 'Anthropic Claude', 'Voyage AI', 'LangChain', 'LangSmith', 'Docker', 'Railway'],
     link: 'https://github.com/kcarroll88/meridian-platform',
     status: 'in-progress',

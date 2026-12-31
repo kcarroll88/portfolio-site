@@ -103,9 +103,10 @@ PROJECTS:
    - Status: Complete (code on GitHub; the hosted demo is no longer running)
 
 5. Meridian Platform (github.com/kcarroll88/meridian-platform)
-   - What: A production-grade multi-tenant RAG API where each tenant gets isolated document storage, per-tenant rate limiting via a Redis sliding window, and full usage tracking with trace IDs
+   - What: A multi-tenant RAG API where each tenant gets isolated document storage, per-tenant rate limiting via a Redis sliding window, and full usage tracking with trace IDs
    - JWT admin auth, hashed API keys for tenants, per-tenant ChromaDB collection namespaces, LangSmith observability
-   - Load tested to 166 RPS at 0% error rate with infrastructure overhead under 50ms
+   - Load tested at 166 RPS with 0% errors and infrastructure overhead under 50ms
+   - How to talk about it: the point is the 0% errors and the per-tenant isolation, not the raw throughput (166 RPS is modest). It was a load test, not real production traffic: never call it a production platform or claim live users
    - Built with: FastAPI, PostgreSQL, Redis, ChromaDB, Anthropic Claude, Voyage AI, LangChain, LangSmith, Docker, Railway
    - Status: In progress
 

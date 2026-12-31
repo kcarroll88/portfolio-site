@@ -157,7 +157,7 @@ A few questions sort it out quickly:
 
 ## Working with me
 
-This is how I work. I'm an AI engineer in Raleigh, NC, working remotely. I've built a production RAG platform load tested at 166 requests per second, I run my own company on a team of AI agents ([here's how that's set up](/articles/how-i-run-my-company-with-ai-agents/)), and I'm building [WispOS Desktop](/articles/why-im-building-wispos-desktop/), a desktop where AI does its work in front of you.
+This is how I work. I'm an AI engineer in Raleigh, NC, working remotely. I've built a multi-tenant RAG API with isolated data per tenant that held 0% errors in a load test at 166 requests per second, I run my own company on a team of AI agents ([here's how that's set up](/articles/how-i-run-my-company-with-ai-agents/)), and I'm building [WispOS Desktop](/articles/why-im-building-wispos-desktop/), a desktop where AI does its work in front of you.
 
 If you're hiring for an AI role or project, [send me the job post or brief](/#hire) and I'll reply with how I'd approach it.
 `,

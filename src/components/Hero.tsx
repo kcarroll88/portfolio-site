@@ -7,7 +7,7 @@ import { BOOK_HREF, BOOK_LABEL, HIRE_HREF, HIRE_LABEL } from '@/lib/site';
 const PROOF = [
   { value: 'AI agent team', label: 'runs my own company: dev, marketing, finance' },
   { value: 'WispOS Desktop', label: 'AI desktop I design & build' },
-  { value: '166 RPS', label: 'production RAG platform, load tested' },
+  { value: '0% errors', label: 'multi-tenant RAG API, load tested at 166 RPS' },
   { value: '5+ yrs', label: 'enterprise SaaS, enablement & support' },
 ];
 
