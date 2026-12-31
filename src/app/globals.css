@@ -663,3 +663,6 @@ html.fx [data-reveal].in { opacity: 1; transform: none; filter: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Squished windows: button labels never break onto two lines. */
+.btn-solid, .btn-ghost { white-space: nowrap; }

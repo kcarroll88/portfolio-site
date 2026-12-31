@@ -26,7 +26,7 @@ export default function Raleigh() {
               {LOCAL_TOWNS.join(' · ')}. Video call or coffee, your pick.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 shrink-0">
             <a href={LOCAL_HREF} className="btn-solid btn-lg">
               {LOCAL_LABEL}
             </a>

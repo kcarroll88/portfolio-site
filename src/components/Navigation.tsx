@@ -54,7 +54,7 @@ export default function Navigation() {
         className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-6"
         aria-label="Primary navigation"
       >
-        <a href="/" className="flex items-center gap-3 group" aria-label="Keenan Carroll, home">
+        <a href="/" className="flex items-center gap-3 group shrink-0" aria-label="Keenan Carroll, home">
           <span
             className="brand-tile w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold tracking-wider"
             style={{ fontFamily: 'var(--font-space-grotesk)' }}
@@ -63,13 +63,13 @@ export default function Navigation() {
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
             <span
-              className="text-sm font-semibold"
+              className="text-sm font-semibold whitespace-nowrap"
               style={{ fontFamily: 'var(--font-space-grotesk)', color: 'var(--cream)' }}
             >
               Keenan Carroll
             </span>
             <span
-              className="text-[0.65rem] tracking-[0.18em] uppercase"
+              className="text-[0.65rem] tracking-[0.18em] uppercase whitespace-nowrap"
               style={{ fontFamily: 'var(--font-jetbrains-mono)', color: 'var(--cream-dim)' }}
             >
               AI Engineer &amp; Contractor
@@ -77,12 +77,12 @@ export default function Navigation() {
           </span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-7">
           {NAV_LINKS.map(({ href, label }) => (
             <a
               key={href}
               href={href}
-              className={`nav-link text-sm ${active && href.endsWith(`#${active}`) ? 'active' : ''}`}
+              className={`nav-link text-sm whitespace-nowrap ${active && href.endsWith(`#${active}`) ? 'active' : ''}`}
               style={{ fontFamily: 'var(--font-body)' }}
             >
               {label}
@@ -90,14 +90,14 @@ export default function Navigation() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <ThemeToggle />
           <a href="/#contact" className="btn-solid hidden sm:inline-flex">
             Get in touch
           </a>
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden flex flex-col gap-1.5 p-2"
+            className="xl:hidden flex flex-col gap-1.5 p-2"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
@@ -124,7 +124,7 @@ export default function Navigation() {
 
       {/* Always rendered (hidden when closed) so its links are in the server HTML. */}
       <div
-        className="lg:hidden overflow-hidden px-6 transition-all duration-300"
+        className="xl:hidden overflow-hidden px-6 lg:px-12 transition-all duration-300"
         style={{
           maxHeight: mobileOpen ? '28rem' : 0,
           opacity: mobileOpen ? 1 : 0,

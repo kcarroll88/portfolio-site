@@ -22,7 +22,7 @@ export default function Hero() {
     <section id="hero" className="relative min-h-screen flex items-center pt-24 overflow-hidden">
       <div className="hero-glow" aria-hidden="true" />
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-16">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
+        <div className="grid xl:grid-cols-[1fr_auto] gap-12 xl:gap-16 items-center">
           <div>
             <motion.div {...rise(0.15)} className="pill mb-8">
               <span className="live-dot w-1.5 h-1.5 rounded-full animate-pulse" />
@@ -86,9 +86,9 @@ export default function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.7 }}
-            className="flex flex-col w-full lg:w-auto"
+            className="flex flex-col w-full xl:w-auto"
           >
-            <p className="eyebrow mb-4 lg:text-center">Not sure where to start? Ask my AI ↓</p>
+            <p className="eyebrow mb-4 xl:text-center">Not sure where to start? Ask my AI ↓</p>
             <div className="hero-chat">
               <ChatInterface />
             </div>
